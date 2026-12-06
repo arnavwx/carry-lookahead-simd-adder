@@ -2,9 +2,11 @@
 
 **Registered 4-bit CMOS datapath and reconfigurable 8-bit SIMD adder, implemented from transistor-level circuits through physical layout and FPGA validation.**
 
-**Arnav Jain** · 180 nm CMOS · Verilog · ngspice · Magic · Spartan-7 FPGA
+**Tools & platforms:** `Verilog` · `Icarus Verilog` · `ngspice` · `Magic` · `Vivado` · `Spartan-7 FPGA`
 
-The design integrates a 170-transistor carry look-ahead core into a 348-transistor registered datapath. An 8-bit SIMD extension supports either one 8-bit addition or two independent 4-bit additions. The implementation covers transistor sizing, hierarchical layout, parasitic extraction, timing and power characterization, exhaustive RTL verification, and board-level demonstration.
+**Core skills:** **CMOS circuit design** · **Physical layout & parasitic extraction** · **Timing & power analysis** · **RTL verification** · **FPGA implementation**
+
+The 170-transistor carry look-ahead core is extended to a 348-transistor registered datapath by adding nine launch and five capture 12T true single-phase clock (TSPC) flip-flops, plus five output inverter loads. An 8-bit SIMD extension supports either one 8-bit addition or two independent 4-bit additions. The implementation covers transistor sizing, hierarchical layout, parasitic extraction, timing and power characterization, exhaustive RTL verification, and board-level demonstration.
 
 - **CMOS operating point:** verified registered operation at a **1.78 ns post-layout period** under the nominal simulation conditions below.
 - **Arithmetic verification:** **512 CLA and 262,144 SIMD combinations** checked exhaustively against arithmetic reference models.
