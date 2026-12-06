@@ -1,0 +1,25 @@
+.subckt inv_simd_mode a y vdd vss
+Mp y a vdd vdd CMOSP W=1.44u L=0.18u AD=0.648p AS=0.648p PD=3.78u PS=3.78u
+Mn y a vss vss CMOSN W=0.72u L=0.18u AD=0.324p AS=0.324p PD=2.34u PS=2.34u
+.ends inv_simd_mode
+
+
+.subckt nand2_simd a b y vdd vss
+Mp1 y a vdd vdd CMOSP W=2.16u L=0.18u AD=0.972p AS=0.972p PD=5.22u PS=5.22u
+Mp2 y b vdd vdd CMOSP W=2.16u L=0.18u AD=0.972p AS=0.972p PD=5.22u PS=5.22u
+Mn1 y a nn vss CMOSN W=2.16u L=0.18u AD=0.972p AS=0.972p PD=5.22u PS=5.22u
+Mn2 nn b vss vss CMOSN W=2.16u L=0.18u AD=0.972p AS=0.972p PD=5.22u PS=5.22u
+.ends nand2_simd
+
+
+.subckt inv_simd_out a y vdd vss
+Mp y a vdd vdd CMOSP W=4.68u L=0.18u AD=2.106p AS=2.106p PD=10.26u PS=10.26u
+Mn y a vss vss CMOSN W=2.70u L=0.18u AD=1.215p AS=1.215p PD=6.3u PS=6.3u
+.ends inv_simd_out
+
+
+.subckt simd_carry_gate cout0 simd_mode cout_gated vdd vss
+Xinv_mode simd_mode simd_mode_b vdd vss inv_simd_mode
+Xnand cout0 simd_mode_b nand_out vdd vss nand2_simd
+Xinv_out nand_out cout_gated vdd vss inv_simd_out
+.ends simd_carry_gate

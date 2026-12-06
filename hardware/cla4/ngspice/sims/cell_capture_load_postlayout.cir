@@ -1,0 +1,24 @@
+CLA4: cell capture load postlayout
+.include "../../../models/TSMC_180nm.txt"
+.include "../extracted/capture_load.spice"
+
+
+Vdd vdd 0 1.8
+
+Vclk clk 0 PULSE(0 1.8 1190p 20p 20p 1180p 2400p)
+Vd d 0 PWL(0p 0 2990p 0 3010p 1.8 4150p 1.8 4170p 0 7040p 0 7060p 1.8 9190p 1.8 9210p 0 11890p 0 11910p 1.8)
+
+Xff d clk q load vdd 0 capture_load
+
+
+.tran 3p 13175p 0 3p
+
+.save v(d) v(clk) v(q) v(load)
+
+.control
+run
+set curplottitle="CLA4: cell capture load postlayout"
+plot v(d) v(clk) v(q) v(load)
+.endc
+
+.end

@@ -1,0 +1,844 @@
+.subckt cla_dual_fast_b a0 a1 a2 a3 b0 b1 b2 b3 c0 s0 s1 s2 s3 c4 vdd vss
+
+M1000 Xleaf_pg_buffered/ab2 a2 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.7776p ps=3.6u
+M1001 Xleaf_pg_buffered/ab2 a2 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.486p ps=3.24u
+M1002 xb2 x2 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.7776p ps=3.6u
+M1003 x2 Xleaf_pg_buffered/Xxor2/a_20_22# vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.486p ps=3.24u
+M1004 b2 a2 Xleaf_pg_buffered/Xxor2/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.3402p ps=2.16u
+M1005 Xleaf_pg_buffered/Xxor2/a_20_22# Xleaf_pg_buffered/ab2 b2 vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1006 xb2 x2 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.486p ps=3.24u
+M1007 x2 Xleaf_pg_buffered/Xxor2/a_20_22# vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.7776p ps=3.6u
+M1008 Xleaf_pg_buffered/bb2 a2 Xleaf_pg_buffered/Xxor2/a_20_22# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+M1009 Xleaf_pg_buffered/Xxor2/a_20_22# Xleaf_pg_buffered/ab2 Xleaf_pg_buffered/bb2 vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.486p ps=3.24u
+M1010 Xleaf_pg_buffered/bb2 b2 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=39.6576p ps=0.17784m
+M1011 Xleaf_pg_buffered/bb2 b2 vss vss nfet w=0.36u l=0.18u
++  ad=0.972p pd=6.48u as=23.9112p ps=0.15876m
+M1012 gb2 b2 Xleaf_pg_buffered/Xg_c2/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.2916p ps=1.98u
+M1013 gb2 a2 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1014 vdd b2 gb2 vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+M1015 Xleaf_pg_buffered/Xg_c2/a_20_22# a2 vss vss nfet w=0.36u l=0.18u
++  ad=0.2916p pd=1.98u as=0.486p ps=3.24u
+M1016 vss b2 pb2 vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.3402p ps=2.16u
+M1017 Xleaf_pg_buffered/Xp_c2/a_20_64# a2 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1018 pb2 b2 Xleaf_pg_buffered/Xp_c2/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+M1019 pb2 a2 vss vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.486p ps=3.24u
+M1020 vss g10 Xcarry_out/Xgb30/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.2916p ps=1.98u
+M1021 vdd p32 Xcarry_out/Xgb30/a_6_64# vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1022 Xcarry_out/gb30 g32 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.3402p ps=2.16u
+M1023 Xcarry_out/Xgb30/a_6_64# g10 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.5832p ps=2.34u
+M1024 Xcarry_out/Xgb30/a_20_22# p32 Xcarry_out/gb30 vss nfet w=0.36u l=0.18u
++  ad=0.2916p pd=1.98u as=0.486p ps=3.24u
+M1025 Xcarry_out/gb30 g32 Xcarry_out/Xgb30/a_6_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+M1026 Xcarry_out/pb30 p10 Xcarry_out/Xpb30/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.5832p ps=3.96u
+M1027 Xcarry_out/pb30 p32 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1028 vdd p10 Xcarry_out/pb30 vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1029 Xcarry_out/Xpb30/a_20_22# p32 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1030 Xcarry_out/Xc4/a_6_21# cb0_c4 c4 vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.3402p ps=2.16u
+M1031 Xcarry_out/Xc4/a_20_64# Xcarry_out/pb30 c4 vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1032 vss Xcarry_out/gb30 Xcarry_out/Xc4/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.3402p ps=2.16u
+M1033 vdd cb0_c4 Xcarry_out/Xc4/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.5832p ps=2.34u
+M1034 c4 Xcarry_out/pb30 Xcarry_out/Xc4/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.486p ps=3.24u
+M1035 c4 Xcarry_out/gb30 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+M1036 Xcarry_bit0/Xc1/a_6_21# cb0 c1 vss nfet w=0.36u l=0.18u
++  ad=1.1664p pd=7.56u as=0.6804p ps=4.32u
+M1037 Xcarry_bit0/Xc1/a_20_64# pb0 c1 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=1.5552p ps=7.2u
+M1038 vss gb0 Xcarry_bit0/Xc1/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1039 vdd cb0 Xcarry_bit0/Xc1/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1040 c1 pb0 Xcarry_bit0/Xc1/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1041 c1 gb0 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1042 cb1 c1 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1043 cb1 c1 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1044 vss pb2 p32 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.6804p ps=4.32u
+M1045 Xprefix32/Xpp10/a_20_64# xb3 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1046 p32 pb2 Xprefix32/Xpp10/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1047 p32 xb3 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1048 Xprefix32/Xgp10/a_6_21# gb2 g32 vss nfet w=0.36u l=0.18u
++  ad=1.1664p pd=7.56u as=0.6804p ps=4.32u
+M1049 Xprefix32/Xgp10/a_20_64# xb3 g32 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=1.5552p ps=7.2u
+M1050 vss gb3 Xprefix32/Xgp10/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1051 vdd gb2 Xprefix32/Xgp10/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1052 g32 xb3 Xprefix32/Xgp10/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1053 g32 gb3 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1054 vss pb1 p21 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.6804p ps=4.32u
+M1055 Xprefix21/Xpp10/a_20_64# pb2 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1056 p21 pb1 Xprefix21/Xpp10/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1057 p21 pb2 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1058 Xprefix21/Xgp10/a_6_21# gb1 g21 vss nfet w=0.36u l=0.18u
++  ad=1.1664p pd=7.56u as=0.6804p ps=4.32u
+M1059 Xprefix21/Xgp10/a_20_64# pb2 g21 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=1.5552p ps=7.2u
+M1060 vss gb2 Xprefix21/Xgp10/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1061 vdd gb1 Xprefix21/Xgp10/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1062 g21 pb2 Xprefix21/Xgp10/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1063 g21 gb2 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1064 vss c1 Xcarry3/Xcb2/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.5832p ps=3.96u
+M1065 vdd p21 Xcarry3/Xcb2/a_6_64# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=1.944p ps=8.28u
+M1066 cb3 g21 vss vss nfet w=0.36u l=0.18u
++  ad=1.458p pd=9.72u as=0 ps=0
+M1067 Xcarry3/Xcb2/a_6_64# c1 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1068 Xcarry3/Xcb2/a_20_22# p21 cb3 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1069 cb3 g21 Xcarry3/Xcb2/a_6_64# vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1070 c3 cb3 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1071 c3 cb3 vss vss nfet w=0.36u l=0.18u
++  ad=0.972p pd=6.48u as=0 ps=0
+M1072 Xleaf_g_buffered/ab3 a3 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1073 Xleaf_g_buffered/ab3 a3 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1074 xb3 x3 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1075 x3 Xleaf_g_buffered/Xxor3/a_20_22# vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1076 b3 a3 Xleaf_g_buffered/Xxor3/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.6804p ps=4.32u
+M1077 Xleaf_g_buffered/Xxor3/a_20_22# Xleaf_g_buffered/ab3 b3 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0.7776p ps=3.6u
+M1078 xb3 x3 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1079 x3 Xleaf_g_buffered/Xxor3/a_20_22# vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1080 Xleaf_g_buffered/bb3 a3 Xleaf_g_buffered/Xxor3/a_20_22# vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1081 Xleaf_g_buffered/Xxor3/a_20_22# Xleaf_g_buffered/ab3 Xleaf_g_buffered/bb3 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.972p ps=6.48u
+M1082 Xleaf_g_buffered/bb3 b3 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1083 Xleaf_g_buffered/bb3 b3 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1084 gb3 b3 Xleaf_g_buffered/Xg_c3/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.5832p ps=3.96u
+M1085 gb3 a3 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1086 vdd b3 gb3 vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1087 Xleaf_g_buffered/Xg_c3/a_20_22# a3 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1088 vss c0 Xcarry_pair/Xcb2/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.5832p ps=3.96u
+M1089 vdd p10 Xcarry_pair/Xcb2/a_6_64# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=1.944p ps=8.28u
+M1090 cb2 g10 vss vss nfet w=0.36u l=0.18u
++  ad=0.972p pd=6.48u as=0 ps=0
+M1091 Xcarry_pair/Xcb2/a_6_64# c0 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1092 Xcarry_pair/Xcb2/a_20_22# p10 cb2 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1093 cb2 g10 Xcarry_pair/Xcb2/a_6_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1094 c2 cb2 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1095 c2 cb2 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1096 x0 xb0 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.486p ps=3.24u
+M1097 b0 a0 xb0 vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.3402p ps=2.16u
+M1098 xb0 Xleaf_pg/ab0 b0 vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1099 x0 xb0 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.7776p ps=3.6u
+M1100 Xleaf_pg/bb0 a0 xb0 vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+M1101 xb0 Xleaf_pg/ab0 Xleaf_pg/bb0 vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.486p ps=3.24u
+M1102 Xleaf_pg/bb0 b0 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1103 Xleaf_pg/bb0 b0 vss vss nfet w=0.36u l=0.18u
++  ad=0.972p pd=6.48u as=0 ps=0
+M1104 gb0 b0 Xleaf_pg/Xg_c0/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.5832p ps=3.96u
+M1105 gb0 a0 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1106 vdd b0 gb0 vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1107 Xleaf_pg/Xg_c0/a_20_22# a0 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1108 vss b0 pb0 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.6804p ps=4.32u
+M1109 Xleaf_pg/Xp_c0/a_20_64# a0 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1110 pb0 b0 Xleaf_pg/Xp_c0/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1111 pb0 a0 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1112 Xleaf_pg/ab0 a0 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1113 Xleaf_pg/ab0 a0 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1114 vss pb0 p10 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.6804p ps=4.32u
+M1115 Xprefix_pair/Xpp10/a_20_64# pb1 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1116 p10 pb0 Xprefix_pair/Xpp10/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1117 p10 pb1 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1118 Xprefix_pair/Xgp10/a_6_21# gb0 g10 vss nfet w=0.36u l=0.18u
++  ad=1.1664p pd=7.56u as=0.6804p ps=4.32u
+M1119 Xprefix_pair/Xgp10/a_20_64# pb1 g10 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=1.5552p ps=7.2u
+M1120 vss gb1 Xprefix_pair/Xgp10/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1121 vdd gb0 Xprefix_pair/Xgp10/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1122 g10 pb1 Xprefix_pair/Xgp10/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1123 g10 gb1 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1124 s0 Xsum_output/Xs0/a_20_22# vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.486p ps=3.24u
+M1125 c0 x0 Xsum_output/Xs0/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.3402p ps=2.16u
+M1126 Xsum_output/Xs0/a_20_22# xb0 c0 vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1127 s0 Xsum_output/Xs0/a_20_22# vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.7776p ps=3.6u
+M1128 cb0 x0 Xsum_output/Xs0/a_20_22# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+M1129 Xsum_output/Xs0/a_20_22# xb0 cb0 vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.486p ps=3.24u
+M1130 cb0 c0 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1131 cb0 c0 vss vss nfet w=0.36u l=0.18u
++  ad=0.972p pd=6.48u as=0 ps=0
+M1132 cb0_c4 c0 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1133 cb0_c4 c0 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1134 s1 Xsum1/Xs0/a_20_22# vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1135 x1 c1 Xsum1/Xs0/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.972p pd=6.48u as=0.6804p ps=4.32u
+M1136 Xsum1/Xs0/a_20_22# cb1 x1 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=1.5552p ps=7.2u
+M1137 s1 Xsum1/Xs0/a_20_22# vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1138 xb1 c1 Xsum1/Xs0/a_20_22# vdd pfet w=0.72u l=0.18u
++  ad=1.944p pd=8.28u as=0 ps=0
+M1139 Xsum1/Xs0/a_20_22# cb1 xb1 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=1.1664p ps=7.56u
+M1140 x1 xb1 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1141 b1 a1 xb1 vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1142 xb1 Xleaf1/ab0 b1 vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0.7776p ps=3.6u
+M1143 x1 xb1 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1144 Xleaf1/bb0 a1 xb1 vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1145 xb1 Xleaf1/ab0 Xleaf1/bb0 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.972p ps=6.48u
+M1146 Xleaf1/bb0 b1 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1147 Xleaf1/bb0 b1 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1148 gb1 b1 Xleaf1/Xg_c0/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.5832p ps=3.96u
+M1149 gb1 a1 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1150 vdd b1 gb1 vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1151 Xleaf1/Xg_c0/a_20_22# a1 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1152 vss b1 pb1 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.6804p ps=4.32u
+M1153 Xleaf1/Xp_c0/a_20_64# a1 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1154 pb1 b1 Xleaf1/Xp_c0/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1155 pb1 a1 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1156 Xleaf1/ab0 a1 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1157 Xleaf1/ab0 a1 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1158 s2 Xsum2/Xs0/a_20_22# vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1159 x2 c2 Xsum2/Xs0/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.972p pd=6.48u as=0.6804p ps=4.32u
+M1160 Xsum2/Xs0/a_20_22# cb2 x2 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=1.5552p ps=7.2u
+M1161 s2 Xsum2/Xs0/a_20_22# vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1162 xb2 c2 Xsum2/Xs0/a_20_22# vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1163 Xsum2/Xs0/a_20_22# cb2 xb2 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.972p ps=6.48u
+M1164 s3 Xsum3/Xs0/a_20_22# vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1165 c3 x3 Xsum3/Xs0/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.6804p ps=4.32u
+M1166 Xsum3/Xs0/a_20_22# xb3 c3 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1167 s3 Xsum3/Xs0/a_20_22# vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1168 cb3 x3 Xsum3/Xs0/a_20_22# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1169 Xsum3/Xs0/a_20_22# xb3 cb3 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+
+
+C0 g10 Xcarry_out/Xgb30/a_6_64# 0.03788f
+C1 vdd x1 0.19181f
+C2 xb1 Xleaf1/bb0 0.01338f
+C3 c2 c3 0.04508f
+C4 a2 Xleaf_pg_buffered/bb2 0.18082f
+C5 Xleaf_pg_buffered/Xxor2/a_20_22# b2 0.01133f
+C6 Xleaf_pg_buffered/ab2 a2 0.36115f
+C7 Xcarry_out/Xc4/a_6_21# c4 0.0312f
+C8 g21 Xcarry3/Xcb2/a_6_64# 0.00108f
+C9 xb1 vdd 0.33796f
+C10 pb1 Xleaf1/Xp_c0/a_20_64# 0
+C11 Xsum3/Xs0/a_20_22# c3 0.01133f
+C12 g10 Xprefix_pair/Xgp10/a_20_64# 0
+C13 cb2 x2 0.36162f
+C14 c1 x1 0.621f
+C15 Xsum1/Xs0/a_20_22# cb1 0.15806f
+C16 b0 gb0 0.17222f
+C17 vdd x2 0.22643f
+C18 Xsum2/Xs0/a_20_22# xb2 0.01338f
+C19 Xcarry_bit0/Xc1/a_6_21# c1 0.0312f
+C20 c1 xb1 0.42648f
+C21 Xprefix_pair/Xgp10/a_6_21# gb0 0.01378f
+C22 g21 gb2 0.03834f
+C23 x1 gb0 0.06759f
+C24 pb0 b0 0.14836f
+C25 pb0 Xleaf_pg/bb0 0.05301f
+C26 c4 vss 0.01606f
+C27 p10 Xcarry_pair/Xcb2/a_6_64# 0.03788f
+C28 s2 vss 0.01759f
+C29 xb0 cb0 0.00496f
+C30 Xleaf1/bb0 vss 0.12404f
+C31 vdd cb0 0.17765f
+C32 x2 pb2 0.1753f
+C33 Xcarry_bit0/Xc1/a_6_21# gb0 0.00366f
+C34 cb2 vss 0.27849f
+C35 xb1 gb0 0.01154f
+C36 vdd p21 0.15153f
+C37 cb0 x0 0.36659f
+C38 xb0 vss 0.14597f
+C39 c4 Xcarry_out/pb30 0.11856f
+C40 vdd vss 10.12982f
+C41 gb2 gb1 0.2846f
+C42 x0 vss 0.10219f
+C43 vdd a3 0.21756f
+C44 x3 c4 0.05301f
+C45 c1 cb0 0.10186f
+C46 pb0 Xcarry_bit0/Xc1/a_6_21# 0.01282f
+C47 pb0 xb1 0.05631f
+C48 c1 p21 0.07319f
+C49 pb1 Xleaf1/bb0 0.05301f
+C50 vdd Xcarry_out/pb30 0.20471f
+C51 c1 vss 0.28435f
+C52 vss p32 0.21352f
+C53 c1 Xcarry_bit0/Xc1/a_20_64# 0
+C54 x2 xb2 0.24854f
+C55 p21 pb2 0.08124f
+C56 gb2 g32 0.10186f
+C57 x3 vdd 0.26629f
+C58 pb2 vss 0.3221f
+C59 pb1 vdd 0.23002f
+C60 g10 cb0_c4 0.08474f
+C61 g10 g21 0.01177f
+C62 cb0 gb0 0.20276f
+C63 c0 Xcarry_pair/Xcb2/a_6_64# 0.03788f
+C64 Xcarry_out/pb30 p32 0.00108f
+C65 vdd xb3 0.3294f
+C66 Xleaf_pg_buffered/ab2 Xleaf_pg_buffered/bb2 0.00496f
+C67 a2 b2 0.52467f
+C68 gb0 vss 0.2295f
+C69 a2 gb2 0.01286f
+C70 Xleaf_g_buffered/Xxor3/a_20_22# vss 0.06137f
+C71 Xcarry_out/Xc4/a_6_21# Xcarry_out/gb30 0.00366f
+C72 a0 Xleaf_pg/ab0 0.08271f
+C73 g10 p10 0.08041f
+C74 pb0 cb0 0.05608f
+C75 Xleaf_g_buffered/Xxor3/a_20_22# a3 0.18521f
+C76 Xprefix21/Xgp10/a_6_21# gb2 0.00366f
+C77 Xsum1/Xs0/a_20_22# x1 0.01133f
+C78 pb1 pb2 0.25186f
+C79 xb3 p32 0.08124f
+C80 b1 Xleaf1/Xg_c0/a_20_22# 0.00126f
+C81 g10 gb1 0.03834f
+C82 xb2 vss 0.17344f
+C83 Xprefix32/Xgp10/a_6_21# vss 0.35405f
+C84 cb3 Xsum3/Xs0/a_20_22# 0.01338f
+C85 pb0 vss 0.24563f
+C86 xb3 pb2 0.36954f
+C87 Xprefix32/Xpp10/a_20_64# p32 0
+C88 Xsum1/Xs0/a_20_22# xb1 0.01338f
+C89 Xleaf_g_buffered/Xxor3/a_20_22# x3 0.16642f
+C90 pb1 gb0 0.02286f
+C91 a1 x1 0.05965f
+C92 g10 g32 0.2265f
+C93 gb3 g32 0.03834f
+C94 Xcarry_out/gb30 vss 0.22819f
+C95 pb1 xb2 0.01177f
+C96 xb1 a1 0.21724f
+C97 pb0 pb1 0.25186f
+C98 c0 cb1 0.05301f
+C99 x2 c3 0.05301f
+C100 xb3 Xprefix32/Xgp10/a_6_21# 0.01282f
+C101 g10 c0 0.21529f
+C102 Xprefix21/Xpp10/a_20_64# p21 0
+C103 cb2 s2 0.01177f
+C104 Xcarry_out/Xgb30/a_20_22# p32 0.00187f
+C105 vdd c4 0.21727f
+C106 Xleaf_pg_buffered/Xxor2/a_20_22# x2 0.16642f
+C107 vdd s2 0.11169f
+C108 cb0_c4 x1 0.0799f
+C109 Xsum1/Xs0/a_20_22# vss 0.06137f
+C110 vdd Xleaf1/bb0 0.09577f
+C111 cb2 vdd 0.26487f
+C112 Xleaf_g_buffered/Xg_c3/a_20_22# b3 0.00126f
+C113 xb0 vdd 0.45814f
+C114 xb1 cb0_c4 0.01154f
+C115 xb0 x0 1.1305f
+C116 c3 vss 0.10758f
+C117 a1 vss 0.34896f
+C118 vdd x0 0.26449f
+C119 Xleaf_g_buffered/bb3 vss 0.12404f
+C120 b2 Xleaf_pg_buffered/bb2 0.242f
+C121 Xprefix_pair/Xgp10/a_6_21# gb1 0.00366f
+C122 p10 x1 0.01177f
+C123 xb1 Xleaf1/ab0 0.15806f
+C124 Xleaf_pg_buffered/ab2 b2 0.1011f
+C125 cb2 c1 0.01177f
+C126 cb2 Xcarry_pair/Xcb2/a_20_22# 0
+C127 cb0_c4 x2 0.05988f
+C128 Xleaf_g_buffered/bb3 a3 0.18082f
+C129 x1 gb1 0.08857f
+C130 g21 x2 0.04508f
+C131 Xcarry_out/Xc4/a_20_64# c4 0
+C132 Xcarry_out/Xc4/a_6_21# cb0_c4 0.01378f
+C133 c1 xb0 0.05278f
+C134 Xleaf_g_buffered/ab3 vss 0.06936f
+C135 c1 vdd 0.41864f
+C136 vdd p32 0.18387f
+C137 Xleaf_pg_buffered/Xxor2/a_20_22# vss 0.06137f
+C138 c1 x0 0.01154f
+C139 s0 vss 0.01759f
+C140 a3 Xleaf_g_buffered/ab3 0.34862f
+C141 vdd pb2 0.21378f
+C142 x3 c3 0.1211f
+C143 pb1 a1 0.1486f
+C144 p10 x2 0.01177f
+C145 xb0 gb0 0.01154f
+C146 cb0_c4 cb0 0.04508f
+C147 xb3 c3 0.38565f
+C148 b0 Xleaf_pg/ab0 0.1011f
+C149 Xleaf_pg/bb0 Xleaf_pg/ab0 0.00496f
+C150 vdd gb0 0.25384f
+C151 cb0_c4 p21 0.05988f
+C152 Xcarry_out/gb30 Xcarry_out/Xgb30/a_20_22# 0
+C153 Xleaf_g_buffered/Xxor3/a_20_22# vdd 0.23027f
+C154 pb2 p32 0.10329f
+C155 gb0 x0 0.01154f
+C156 gb3 b3 0.13099f
+C157 cb2 xb2 0.0165f
+C158 Xsum_output/Xs0/a_20_22# cb0 0.01338f
+C159 cb0_c4 vss 0.13565f
+C160 g21 vss 0.1217f
+C161 Xleaf1/ab0 vss 0.06936f
+C162 pb0 xb0 0.20737f
+C163 vdd xb2 0.14483f
+C164 Xsum_output/Xs0/a_20_22# vss 0.06137f
+C165 c1 gb0 0.03834f
+C166 pb0 vdd 0.19768f
+C167 Xcarry_out/gb30 c4 0.03834f
+C168 p10 p21 0.01177f
+C169 pb0 x0 0.15856f
+C170 p10 vss 0.22579f
+C171 xb1 c0 0.05301f
+C172 cb3 x2 0.01177f
+C173 c1 xb2 0.05301f
+C174 pb1 cb0_c4 0.02309f
+C175 gb1 vss 0.2295f
+C176 pb0 c1 0.11856f
+C177 vdd Xcarry_out/gb30 0.11133f
+C178 xb2 pb2 0.16509f
+C179 pb1 Xleaf1/ab0 0.28178f
+C180 vdd Xcarry_out/Xgb30/a_6_64# 0.09177f
+C181 cb0_c4 xb3 0.01177f
+C182 p10 Xcarry_out/pb30 0.11921f
+C183 Xcarry3/Xcb2/a_20_22# p21 0.00187f
+C184 pb1 p10 0.08124f
+C185 g32 vss 0.1217f
+C186 Xcarry_out/gb30 p32 0.05912f
+C187 s1 cb1 0.01177f
+C188 pb0 gb0 0.1122f
+C189 cb3 p21 0.05912f
+C190 Xcarry_out/Xgb30/a_6_64# p32 0.03788f
+C191 pb1 gb1 0.08041f
+C192 gb2 b2 0.13099f
+C193 p10 xb3 0.05301f
+C194 cb3 vss 0.3494f
+C195 c0 cb0 0.41584f
+C196 Xsum1/Xs0/a_20_22# vdd 0.23027f
+C197 a2 vss 0.3652f
+C198 Xleaf_pg/ab0 vss 0.06936f
+C199 c0 vss 0.46599f
+C200 a1 Xleaf1/bb0 0.12094f
+C201 Xprefix21/Xgp10/a_6_21# vss 0.35405f
+C202 vdd c3 0.15975f
+C203 vdd a1 0.23514f
+C204 Xsum1/Xs0/a_20_22# c1 0.18521f
+C205 Xleaf_g_buffered/bb3 vdd 0.09577f
+C206 xb3 g32 0.11856f
+C207 cb3 x3 0.37912f
+C208 vdd Xleaf_g_buffered/ab3 0.23253f
+C209 cb3 xb3 0.02827f
+C210 Xleaf_pg_buffered/Xxor2/a_20_22# vdd 0.23027f
+C211 xb0 s0 0.01177f
+C212 g10 Xcarry_pair/Xcb2/a_6_64# 0.00108f
+C213 xb1 b1 0.01133f
+C214 vdd s0 0.11169f
+C215 s0 x0 0.05301f
+C216 cb0_c4 c4 0.10186f
+C217 gb2 gb3 0.29974f
+C218 c2 cb1 0.02355f
+C219 Xleaf1/ab0 Xleaf1/bb0 0.00496f
+C220 xb0 cb0_c4 0.01154f
+C221 Xleaf_g_buffered/Xxor3/a_20_22# Xleaf_g_buffered/bb3 0.01338f
+C222 vdd cb0_c4 0.1445f
+C223 vdd g21 0.23288f
+C224 cb0_c4 x0 0.01154f
+C225 Xsum_output/Xs0/a_20_22# xb0 0.15806f
+C226 vdd Xleaf1/ab0 0.23253f
+C227 xb2 c3 0.06782f
+C228 Xsum_output/Xs0/a_20_22# vdd 0.23027f
+C229 Xleaf_g_buffered/Xxor3/a_20_22# Xleaf_g_buffered/ab3 0.15806f
+C230 cb2 p10 0.05912f
+C231 Xsum_output/Xs0/a_20_22# x0 0.18521f
+C232 b3 vss 0.28912f
+C233 c1 cb0_c4 0.02332f
+C234 cb0_c4 p32 0.07353f
+C235 c1 g21 0.19023f
+C236 vdd p10 0.18362f
+C237 b1 vss 0.38341f
+C238 a3 b3 0.48807f
+C239 vdd gb1 0.25384f
+C240 g21 pb2 0.11856f
+C241 vss Xleaf_pg_buffered/bb2 0.12404f
+C242 Xleaf_pg_buffered/ab2 vss 0.06936f
+C243 c1 p10 0.10139f
+C244 p10 p32 0.23829f
+C245 Xcarry_pair/Xcb2/a_20_22# p10 0.00187f
+C246 cb0_c4 gb0 0.07377f
+C247 vdd g32 0.23196f
+C248 pb1 b1 0.14836f
+C249 Xsum2/Xs0/a_20_22# c2 0.18521f
+C250 gb1 pb2 0.01177f
+C251 cb0_c4 xb2 0.05988f
+C252 b0 a0 0.51719f
+C253 Xleaf_pg/bb0 a0 0.12094f
+C254 pb0 cb0_c4 0.01131f
+C255 Xprefix32/Xgp10/a_20_64# g32 0
+C256 cb3 vdd 0.14435f
+C257 cb2 c0 0.05572f
+C258 xb0 Xleaf_pg/ab0 0.15806f
+C259 vdd a2 0.25138f
+C260 c1 Xcarry3/Xcb2/a_20_22# 0.00126f
+C261 xb0 c0 0.38335f
+C262 gb0 gb1 0.24006f
+C263 vdd Xleaf_pg/ab0 0.23253f
+C264 vdd c0 0.21052f
+C265 s3 Xsum3/Xs0/a_20_22# 0.16642f
+C266 p10 xb2 0.01177f
+C267 c0 x0 0.13265f
+C268 s1 vss 0.01759f
+C269 cb3 c1 0.05572f
+C270 cb0_c4 Xcarry_out/gb30 0.05301f
+C271 pb0 p10 0.10329f
+C272 x1 c2 0.01177f
+C273 xb2 gb1 0.01177f
+C274 c1 c0 0.02332f
+C275 Xcarry_pair/Xcb2/a_20_22# c0 0.00126f
+C276 a2 pb2 0.13782f
+C277 x2 gb2 0.01177f
+C278 xb1 c2 0.06759f
+C279 Xcarry3/Xcb2/a_6_64# p21 0.03788f
+C280 Xleaf_g_buffered/bb3 Xleaf_g_buffered/ab3 0.00496f
+C281 Xprefix21/Xgp10/a_6_21# pb2 0.01282f
+C282 Xprefix32/Xgp10/a_6_21# g32 0.0312f
+C283 x2 c2 0.06502f
+C284 g10 Xprefix_pair/Xgp10/a_6_21# 0.0312f
+C285 x1 cb1 0.30455f
+C286 g10 x1 0.01177f
+C287 Xcarry_out/Xpb30/a_20_22# p32 0.00187f
+C288 Xcarry_out/gb30 g32 0.1375f
+C289 pb0 Xleaf_pg/ab0 0.28178f
+C290 xb1 cb1 0.05797f
+C291 vss b2 0.38341f
+C292 Xcarry_out/Xgb30/a_6_64# g32 0.00108f
+C293 gb2 vss 0.22857f
+C294 a0 vss 0.34896f
+C295 a1 Xleaf1/ab0 0.08271f
+C296 b1 Xleaf1/bb0 0.242f
+C297 Xleaf_g_buffered/Xg_c3/a_20_22# a3 0.00187f
+C298 vdd b3 0.12838f
+C299 c2 vss 0.06936f
+C300 g10 x2 0.01177f
+C301 vdd b1 0.15975f
+C302 Xleaf_pg/Xg_c0/a_20_22# a0 0.00187f
+C303 Xsum3/Xs0/a_20_22# vss 0.06137f
+C304 a1 gb1 0.16504f
+C305 Xsum_output/Xs0/a_20_22# s0 0.16642f
+C306 vdd Xleaf_pg_buffered/bb2 0.09577f
+C307 Xprefix21/Xgp10/a_20_64# g21 0
+C308 vdd Xleaf_pg_buffered/ab2 0.23253f
+C309 xb3 gb2 0.02332f
+C310 b0 Xleaf_pg/bb0 0.242f
+C311 g10 p21 0.01177f
+C312 g21 cb0_c4 0.01154f
+C313 cb1 vss 0.08595f
+C314 pb2 Xleaf_pg_buffered/Xp_c2/a_20_64# 0
+C315 x3 Xsum3/Xs0/a_20_22# 0.18521f
+C316 a2 Xleaf_pg_buffered/Xg_c2/a_20_22# 0.00187f
+C317 g10 vss 0.22893f
+C318 Xleaf_g_buffered/Xxor3/a_20_22# b3 0.01133f
+C319 gb3 vss 0.12836f
+C320 cb3 c3 0.30165f
+C321 xb3 Xsum3/Xs0/a_20_22# 0.15806f
+C322 a3 gb3 0.05767f
+C323 cb0_c4 p10 0.02332f
+C324 g21 p10 0.05301f
+C325 cb0_c4 gb1 0.01177f
+C326 vdd s1 0.11169f
+C327 x2 Xsum2/Xs0/a_20_22# 0.01133f
+C328 g21 gb1 0.10186f
+C329 g10 pb1 0.11856f
+C330 x3 gb3 0.05301f
+C331 Xleaf_pg_buffered/Xxor2/a_20_22# a2 0.18521f
+C332 g10 xb3 0.01177f
+C333 c1 s1 0.05301f
+C334 xb1 x1 0.32571f
+C335 cb0_c4 g32 0.01154f
+C336 xb3 gb3 0.04522f
+C337 vdd Xcarry3/Xcb2/a_6_64# 0.09177f
+C338 cb3 g21 0.1375f
+C339 Xsum2/Xs0/a_20_22# vss 0.06137f
+C340 Xprefix_pair/Xpp10/a_20_64# p10 0
+C341 vdd Xcarry_pair/Xcb2/a_6_64# 0.09177f
+C342 cb0_c4 c0 0.08271f
+C343 c1 Xcarry3/Xcb2/a_6_64# 0.03788f
+C344 s3 vss 0.01759f
+C345 b0 vss 0.38341f
+C346 Xprefix21/Xgp10/a_6_21# g21 0.0312f
+C347 Xleaf_pg/bb0 vss 0.12404f
+C348 Xsum_output/Xs0/a_20_22# c0 0.01133f
+C349 vdd b2 0.15975f
+C350 s2 c2 0.05301f
+C351 xb0 a0 0.21724f
+C352 vdd gb2 0.25384f
+C353 Xprefix_pair/Xgp10/a_6_21# vss 0.35405f
+C354 vdd a0 0.23514f
+C355 cb2 c2 0.43367f
+C356 p10 c0 0.10806f
+C357 a0 x0 0.05965f
+C358 x1 vss 0.14041f
+C359 vdd c2 0.23243f
+C360 Xcarry_bit0/Xc1/a_6_21# cb0 0.01378f
+C361 Xleaf_pg/Xg_c0/a_20_22# b0 0.00126f
+C362 g10 Xcarry_out/Xgb30/a_20_22# 0.00126f
+C363 Xleaf_g_buffered/bb3 b3 0.242f
+C364 x3 s3 0.05301f
+C365 b1 a1 0.51719f
+C366 Xprefix21/Xgp10/a_6_21# gb1 0.01378f
+C367 vdd Xsum3/Xs0/a_20_22# 0.23027f
+C368 Xcarry_bit0/Xc1/a_6_21# vss 0.35405f
+C369 pb2 b2 0.11506f
+C370 xb1 vss 0.21723f
+C371 cb3 Xcarry3/Xcb2/a_20_22# 0
+C372 gb2 pb2 0.35342f
+C373 Xleaf_g_buffered/ab3 b3 0.1011f
+C374 xb3 s3 0.01177f
+C375 c1 c2 0.05965f
+C376 pb1 Xprefix_pair/Xgp10/a_6_21# 0.01282f
+C377 x2 vss 0.18545f
+C378 cb2 cb1 0.02355f
+C379 pb1 x1 0.15902f
+C380 Xcarry_out/Xc4/a_6_21# vss 0.35405f
+C381 xb0 cb1 0.01154f
+C382 cb2 g10 0.1375f
+C383 a0 gb0 0.16504f
+C384 Xcarry_out/Xpb30/a_20_22# p10 0.00126f
+C385 vdd cb1 0.24912f
+C386 Xleaf_pg_buffered/Xxor2/a_20_22# Xleaf_pg_buffered/bb2 0.01338f
+C387 Xleaf_pg_buffered/Xxor2/a_20_22# Xleaf_pg_buffered/ab2 0.15806f
+C388 cb1 x0 0.01154f
+C389 xb1 pb1 0.1881f
+C390 g10 vdd 0.265f
+C391 vdd gb3 0.22171f
+C392 Xcarry_out/Xc4/a_6_21# Xcarry_out/pb30 0.01282f
+C393 gb2 xb2 0.04522f
+C394 Xprefix32/Xgp10/a_6_21# gb2 0.01378f
+C395 Xsum1/Xs0/a_20_22# s1 0.16642f
+C396 pb0 a0 0.1486f
+C397 a1 Xleaf1/Xg_c0/a_20_22# 0.00187f
+C398 cb0 vss 0.27458f
+C399 c1 cb1 0.49021f
+C400 p21 vss 0.12014f
+C401 c2 xb2 0.33691f
+C402 g10 c1 0.01154f
+C403 g10 p32 0.01177f
+C404 b1 Xleaf1/ab0 0.1011f
+C405 a3 vss 0.27145f
+C406 Xcarry_out/pb30 vss 0.10239f
+C407 b1 gb1 0.17222f
+C408 g10 gb0 0.10186f
+C409 pb1 p21 0.10329f
+C410 s2 Xsum2/Xs0/a_20_22# 0.16642f
+C411 x3 vss 0.11406f
+C412 pb1 vss 0.33834f
+C413 cb2 Xsum2/Xs0/a_20_22# 0.15806f
+C414 c4 s3 0.09204f
+C415 g10 xb2 0.01177f
+C416 vdd Xsum2/Xs0/a_20_22# 0.23027f
+C417 xb3 vss 0.29662f
+C418 Xprefix32/Xgp10/a_6_21# gb3 0.00366f
+C419 pb0 Xleaf_pg/Xp_c0/a_20_64# 0
+C420 Xleaf_pg_buffered/Xg_c2/a_20_22# b2 0.00126f
+C421 xb0 b0 0.01133f
+C422 vdd s3 0.11135f
+C423 xb0 Xleaf_pg/bb0 0.01338f
+C424 vdd b0 0.15975f
+C425 vdd Xleaf_pg/bb0 0.09577f
+C426 cb2 x1 0.05301f
+C427 g10 Xcarry_out/gb30 0.05572f
+C428 x3 xb3 0.4254f
+C429 s3 0 2.89101f
+C430 c3 0 5.75737f
+C431 x3 0 18.41528f
+C432 Xsum3/Xs0/a_20_22# 0 1.21508f
+C433 s2 0 3.09747f
+C434 xb2 0 13.70145f
+C435 x2 0 16.80856f
+C436 c2 0 7.14933f
+C437 Xsum2/Xs0/a_20_22# 0 1.21508f
+C438 Xleaf1/bb0 0 2.47547f
+C439 b1 0 7.89675f
+C440 a1 0 8.00526f
+C441 Xleaf1/ab0 0 3.3208f
+C442 s1 0 3.09747f
+C443 xb1 0 15.24782f
+C444 x1 0 12.41025f
+C445 c1 0 14.52433f
+C446 cb1 0 11.44318f
+C447 Xsum1/Xs0/a_20_22# 0 1.21508f
+C448 s0 0 3.10074f
+C449 cb0 0 18.63058f
+C450 c0 0 27.87581f
+C451 x0 0 14.72231f
+C452 xb0 0 15.22091f
+C453 vss 0 86.36559f
+C454 vdd 0 0.23749p
+C455 Xsum_output/Xs0/a_20_22# 0 1.21508f
+C456 gb1 0 9.60423f
+C457 Xprefix_pair/Xgp10/a_6_21# 0 0.08153f
+C458 pb1 0 10.61153f
+C459 Xleaf_pg/bb0 0 2.47547f
+C460 b0 0 7.91962f
+C461 a0 0 8.02813f
+C462 Xleaf_pg/ab0 0 3.3208f
+C463 cb2 0 10.23698f
+C464 g10 0 7.01675f
+C465 p10 0 7.71598f
+C466 Xcarry_pair/Xcb2/a_6_64# 0 0.11682f
+C467 Xleaf_g_buffered/bb3 0 2.48515f
+C468 b3 0 6.43372f
+C469 a3 0 7.99729f
+C470 Xleaf_g_buffered/ab3 0 3.20546f
+C471 Xleaf_g_buffered/Xxor3/a_20_22# 0 1.21508f
+C472 cb3 0 8.35021f
+C473 g21 0 5.07808f
+C474 p21 0 5.4649f
+C475 Xcarry3/Xcb2/a_6_64# 0 0.11682f
+C476 gb2 0 9.92557f
+C477 Xprefix21/Xgp10/a_6_21# 0 0.08153f
+C478 pb2 0 11.41882f
+C479 gb3 0 6.92021f
+C480 Xprefix32/Xgp10/a_6_21# 0 0.08153f
+C481 xb3 0 20.73398f
+C482 gb0 0 8.74134f
+C483 pb0 0 8.53862f
+C484 Xcarry_bit0/Xc1/a_6_21# 0 0.08153f
+C485 c4 0 8.78594f
+C486 Xcarry_out/gb30 0 2.45697f
+C487 cb0_c4 0 15.2006f
+C488 Xcarry_out/pb30 0 2.08132f
+C489 Xcarry_out/Xc4/a_6_21# 0 0.08153f
+C490 p32 0 5.57182f
+C491 g32 0 4.44565f
+C492 Xcarry_out/Xgb30/a_6_64# 0 0.11682f
+C493 Xleaf_pg_buffered/bb2 0 2.62335f
+C494 b2 0 7.88194f
+C495 a2 0 8.15444f
+C496 Xleaf_pg_buffered/ab2 0 3.28164f
+C497 Xleaf_pg_buffered/Xxor2/a_20_22# 0 1.21508f
+
+.ends cla_dual_fast_b

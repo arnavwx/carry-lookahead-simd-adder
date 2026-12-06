@@ -1,0 +1,40 @@
+CLA4: core critical path prelayout
+.include "../../../models/TSMC_180nm.txt"
+.include "../schematic/primitives.spice"
+.include "../schematic/cla_dual_fast_b.spice"
+
+
+Vdd vdd 0 1.8
+
+Va0 a0 0 PWL(0p 1.8)
+Va1 a1 0 PWL(0p 1.8 1990p 1.8 2010p 0)
+Va2 a2 0 PWL(0p 1.8)
+Va3 a3 0 PWL(0p 0)
+Vb0 b0 0 PWL(0p 1.8)
+Vb1 b1 0 PWL(0p 0)
+Vb2 b2 0 PWL(0p 1.8)
+Vb3 b3 0 PWL(0p 1.8)
+Vc0 c0 0 PWL(0p 1.8)
+
+Xcla a0 a1 a2 a3 b0 b1 b2 b3 c0 s0 s1 s2 s3 c4 vdd 0 cla_dual_fast_b
+Xload0 s0 load0 vdd 0 inv_load
+Xload1 s1 load1 vdd 0 inv_load
+Xload2 s2 load2 vdd 0 inv_load
+Xload3 s3 load3 vdd 0 inv_load
+Xload4 c4 load4 vdd 0 inv_load
+
+
+.tran 1p 4000p 0 1p
+
+.meas tran e1_a1_s1 trig v(a1) val=0.9 fall=1 td=1960p targ v(s1) val=0.9 rise=1 td=1960p
+.meas tran e1_a1_s2 trig v(a1) val=0.9 fall=1 td=1960p targ v(s2) val=0.9 fall=1 td=1960p
+
+.save v(a1) v(s2) v(c4)
+
+.control
+run
+set curplottitle="CLA4: core critical path prelayout"
+plot v(a1) v(s2) v(c4)
+.endc
+
+.end

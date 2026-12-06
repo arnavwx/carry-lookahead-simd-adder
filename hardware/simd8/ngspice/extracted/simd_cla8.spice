@@ -1,0 +1,1715 @@
+.subckt simd_cla8 a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 c0 simd_mode s0 s1 s2 s3 s4 s5 s6 s7 c4 c8 vdd vss
+
+M1000 vdd c4 GATE/nand_out vdd pfet w=2.16u l=0.18u
++  ad=0.972p pd=3.06u as=1.296p ps=6.12u
+M1001 GATE/nand_out GATE/simd_mode_b vdd vdd pfet w=2.16u l=0.18u
++  ad=1.296p pd=6.12u as=0.972p ps=3.06u
+M1002 GATE/a_45_24# c4 GATE/nand_out vss nfet w=2.16u l=0.18u
++  ad=0.972p pd=3.06u as=1.296p ps=6.12u
+M1003 vss GATE/simd_mode_b GATE/a_45_24# vss nfet w=2.16u l=0.18u
++  ad=1.296p pd=6.12u as=0.972p ps=3.06u
+M1004 vdd simd_mode GATE/simd_mode_b vdd pfet w=1.44u l=0.18u
++  ad=0.972p pd=4.68u as=0.972p ps=4.68u
+M1005 GATE/simd_mode_b simd_mode vss vss nfet w=0.72u l=0.18u
++  ad=0.648p pd=3.24u as=0.648p ps=3.24u
+M1006 vdd GATE/nand_out CLA1/c0 vdd pfet w=4.68u l=0.18u
++  ad=2.43p pd=11.16u as=2.43p ps=11.16u
+M1007 CLA1/c0 GATE/nand_out vss vss nfet w=2.7u l=0.18u
++  ad=1.539p pd=7.2u as=1.539p ps=7.2u
+M1008 CLA0/Xleaf_pg_buffered/ab2 a2 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.7776p ps=3.6u
+M1009 CLA0/Xleaf_pg_buffered/ab2 a2 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.486p ps=3.24u
+M1010 CLA0/xb2 CLA0/x2 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.7776p ps=3.6u
+M1011 CLA0/x2 CLA0/Xleaf_pg_buffered/Xxor2/a_20_22# vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.486p ps=3.24u
+M1012 b2 a2 CLA0/Xleaf_pg_buffered/Xxor2/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.3402p ps=2.16u
+M1013 CLA0/Xleaf_pg_buffered/Xxor2/a_20_22# CLA0/Xleaf_pg_buffered/ab2 b2 vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1014 CLA0/xb2 CLA0/x2 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.486p ps=3.24u
+M1015 CLA0/x2 CLA0/Xleaf_pg_buffered/Xxor2/a_20_22# vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.7776p ps=3.6u
+M1016 CLA0/Xleaf_pg_buffered/bb2 a2 CLA0/Xleaf_pg_buffered/Xxor2/a_20_22# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+M1017 CLA0/Xleaf_pg_buffered/Xxor2/a_20_22# CLA0/Xleaf_pg_buffered/ab2 CLA0/Xleaf_pg_buffered/bb2 vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.486p ps=3.24u
+M1018 CLA0/Xleaf_pg_buffered/bb2 b2 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=84.66121p ps=0.37764m
+M1019 CLA0/Xleaf_pg_buffered/bb2 b2 vss vss nfet w=0.36u l=0.18u
++  ad=0.972p pd=6.48u as=51.3054p ps=0.33408m
+M1020 CLA0/gb2 b2 CLA0/Xleaf_pg_buffered/Xg_c2/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.2916p ps=1.98u
+M1021 CLA0/gb2 a2 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1022 vdd b2 CLA0/gb2 vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+M1023 CLA0/Xleaf_pg_buffered/Xg_c2/a_20_22# a2 vss vss nfet w=0.36u l=0.18u
++  ad=0.2916p pd=1.98u as=0.486p ps=3.24u
+M1024 vss b2 CLA0/pb2 vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.3402p ps=2.16u
+M1025 CLA0/Xleaf_pg_buffered/Xp_c2/a_20_64# a2 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1026 CLA0/pb2 b2 CLA0/Xleaf_pg_buffered/Xp_c2/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+M1027 CLA0/pb2 a2 vss vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.486p ps=3.24u
+M1028 vss CLA0/g10 CLA0/Xcarry_out/Xgb30/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.2916p ps=1.98u
+M1029 vdd CLA0/p32 CLA0/Xcarry_out/Xgb30/a_6_64# vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1030 CLA0/Xcarry_out/gb30 CLA0/g32 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.3402p ps=2.16u
+M1031 CLA0/Xcarry_out/Xgb30/a_6_64# CLA0/g10 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.5832p ps=2.34u
+M1032 CLA0/Xcarry_out/Xgb30/a_20_22# CLA0/p32 CLA0/Xcarry_out/gb30 vss nfet w=0.36u l=0.18u
++  ad=0.2916p pd=1.98u as=0.486p ps=3.24u
+M1033 CLA0/Xcarry_out/gb30 CLA0/g32 CLA0/Xcarry_out/Xgb30/a_6_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+M1034 CLA0/Xcarry_out/pb30 CLA0/p10 CLA0/Xcarry_out/Xpb30/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.5832p ps=3.96u
+M1035 CLA0/Xcarry_out/pb30 CLA0/p32 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1036 vdd CLA0/p10 CLA0/Xcarry_out/pb30 vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1037 CLA0/Xcarry_out/Xpb30/a_20_22# CLA0/p32 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1038 CLA0/Xcarry_out/Xc4/a_6_21# CLA0/cb0_c4 c4 vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.3402p ps=2.16u
+M1039 CLA0/Xcarry_out/Xc4/a_20_64# CLA0/Xcarry_out/pb30 c4 vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1040 vss CLA0/Xcarry_out/gb30 CLA0/Xcarry_out/Xc4/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.3402p ps=2.16u
+M1041 vdd CLA0/cb0_c4 CLA0/Xcarry_out/Xc4/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.5832p ps=2.34u
+M1042 c4 CLA0/Xcarry_out/pb30 CLA0/Xcarry_out/Xc4/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.486p ps=3.24u
+M1043 c4 CLA0/Xcarry_out/gb30 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+M1044 CLA0/Xcarry_bit0/Xc1/a_6_21# CLA0/cb0 CLA0/c1 vss nfet w=0.36u l=0.18u
++  ad=1.1664p pd=7.56u as=0.6804p ps=4.32u
+M1045 CLA0/Xcarry_bit0/Xc1/a_20_64# CLA0/pb0 CLA0/c1 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=1.5552p ps=7.2u
+M1046 vss CLA0/gb0 CLA0/Xcarry_bit0/Xc1/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1047 vdd CLA0/cb0 CLA0/Xcarry_bit0/Xc1/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1048 CLA0/c1 CLA0/pb0 CLA0/Xcarry_bit0/Xc1/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1049 CLA0/c1 CLA0/gb0 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1050 CLA0/cb1 CLA0/c1 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1051 CLA0/cb1 CLA0/c1 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1052 vss CLA0/pb2 CLA0/p32 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.6804p ps=4.32u
+M1053 CLA0/Xprefix32/Xpp10/a_20_64# CLA0/xb3 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1054 CLA0/p32 CLA0/pb2 CLA0/Xprefix32/Xpp10/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1055 CLA0/p32 CLA0/xb3 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1056 CLA0/Xprefix32/Xgp10/a_6_21# CLA0/gb2 CLA0/g32 vss nfet w=0.36u l=0.18u
++  ad=1.1664p pd=7.56u as=0.6804p ps=4.32u
+M1057 CLA0/Xprefix32/Xgp10/a_20_64# CLA0/xb3 CLA0/g32 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=1.5552p ps=7.2u
+M1058 vss CLA0/gb3 CLA0/Xprefix32/Xgp10/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1059 vdd CLA0/gb2 CLA0/Xprefix32/Xgp10/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1060 CLA0/g32 CLA0/xb3 CLA0/Xprefix32/Xgp10/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1061 CLA0/g32 CLA0/gb3 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1062 vss CLA0/pb1 CLA0/p21 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.6804p ps=4.32u
+M1063 CLA0/Xprefix21/Xpp10/a_20_64# CLA0/pb2 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1064 CLA0/p21 CLA0/pb1 CLA0/Xprefix21/Xpp10/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1065 CLA0/p21 CLA0/pb2 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1066 CLA0/Xprefix21/Xgp10/a_6_21# CLA0/gb1 CLA0/g21 vss nfet w=0.36u l=0.18u
++  ad=1.1664p pd=7.56u as=0.6804p ps=4.32u
+M1067 CLA0/Xprefix21/Xgp10/a_20_64# CLA0/pb2 CLA0/g21 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=1.5552p ps=7.2u
+M1068 vss CLA0/gb2 CLA0/Xprefix21/Xgp10/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1069 vdd CLA0/gb1 CLA0/Xprefix21/Xgp10/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1070 CLA0/g21 CLA0/pb2 CLA0/Xprefix21/Xgp10/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1071 CLA0/g21 CLA0/gb2 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1072 vss CLA0/c1 CLA0/Xcarry3/Xcb2/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.5832p ps=3.96u
+M1073 vdd CLA0/p21 CLA0/Xcarry3/Xcb2/a_6_64# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=1.944p ps=8.28u
+M1074 CLA0/cb3 CLA0/g21 vss vss nfet w=0.36u l=0.18u
++  ad=1.458p pd=9.72u as=0 ps=0
+M1075 CLA0/Xcarry3/Xcb2/a_6_64# CLA0/c1 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1076 CLA0/Xcarry3/Xcb2/a_20_22# CLA0/p21 CLA0/cb3 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1077 CLA0/cb3 CLA0/g21 CLA0/Xcarry3/Xcb2/a_6_64# vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1078 CLA0/c3 CLA0/cb3 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1079 CLA0/c3 CLA0/cb3 vss vss nfet w=0.36u l=0.18u
++  ad=0.972p pd=6.48u as=0 ps=0
+M1080 CLA0/Xleaf_g_buffered/ab3 a3 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1081 CLA0/Xleaf_g_buffered/ab3 a3 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1082 CLA0/xb3 CLA0/x3 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1083 CLA0/x3 CLA0/Xleaf_g_buffered/Xxor3/a_20_22# vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1084 b3 a3 CLA0/Xleaf_g_buffered/Xxor3/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.6804p ps=4.32u
+M1085 CLA0/Xleaf_g_buffered/Xxor3/a_20_22# CLA0/Xleaf_g_buffered/ab3 b3 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0.7776p ps=3.6u
+M1086 CLA0/xb3 CLA0/x3 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1087 CLA0/x3 CLA0/Xleaf_g_buffered/Xxor3/a_20_22# vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1088 CLA0/Xleaf_g_buffered/bb3 a3 CLA0/Xleaf_g_buffered/Xxor3/a_20_22# vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1089 CLA0/Xleaf_g_buffered/Xxor3/a_20_22# CLA0/Xleaf_g_buffered/ab3 CLA0/Xleaf_g_buffered/bb3 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.972p ps=6.48u
+M1090 CLA0/Xleaf_g_buffered/bb3 b3 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1091 CLA0/Xleaf_g_buffered/bb3 b3 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1092 CLA0/gb3 b3 CLA0/Xleaf_g_buffered/Xg_c3/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.5832p ps=3.96u
+M1093 CLA0/gb3 a3 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1094 vdd b3 CLA0/gb3 vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1095 CLA0/Xleaf_g_buffered/Xg_c3/a_20_22# a3 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1096 vss c0 CLA0/Xcarry_pair/Xcb2/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.5832p ps=3.96u
+M1097 vdd CLA0/p10 CLA0/Xcarry_pair/Xcb2/a_6_64# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=1.944p ps=8.28u
+M1098 CLA0/cb2 CLA0/g10 vss vss nfet w=0.36u l=0.18u
++  ad=0.972p pd=6.48u as=0 ps=0
+M1099 CLA0/Xcarry_pair/Xcb2/a_6_64# c0 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1100 CLA0/Xcarry_pair/Xcb2/a_20_22# CLA0/p10 CLA0/cb2 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1101 CLA0/cb2 CLA0/g10 CLA0/Xcarry_pair/Xcb2/a_6_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1102 CLA0/c2 CLA0/cb2 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1103 CLA0/c2 CLA0/cb2 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1104 CLA0/x0 CLA0/xb0 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.486p ps=3.24u
+M1105 b0 a0 CLA0/xb0 vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.3402p ps=2.16u
+M1106 CLA0/xb0 CLA0/Xleaf_pg/ab0 b0 vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1107 CLA0/x0 CLA0/xb0 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.7776p ps=3.6u
+M1108 CLA0/Xleaf_pg/bb0 a0 CLA0/xb0 vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+M1109 CLA0/xb0 CLA0/Xleaf_pg/ab0 CLA0/Xleaf_pg/bb0 vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.486p ps=3.24u
+M1110 CLA0/Xleaf_pg/bb0 b0 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1111 CLA0/Xleaf_pg/bb0 b0 vss vss nfet w=0.36u l=0.18u
++  ad=0.972p pd=6.48u as=0 ps=0
+M1112 CLA0/gb0 b0 CLA0/Xleaf_pg/Xg_c0/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.5832p ps=3.96u
+M1113 CLA0/gb0 a0 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1114 vdd b0 CLA0/gb0 vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1115 CLA0/Xleaf_pg/Xg_c0/a_20_22# a0 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1116 vss b0 CLA0/pb0 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.6804p ps=4.32u
+M1117 CLA0/Xleaf_pg/Xp_c0/a_20_64# a0 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1118 CLA0/pb0 b0 CLA0/Xleaf_pg/Xp_c0/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1119 CLA0/pb0 a0 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1120 CLA0/Xleaf_pg/ab0 a0 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1121 CLA0/Xleaf_pg/ab0 a0 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1122 vss CLA0/pb0 CLA0/p10 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.6804p ps=4.32u
+M1123 CLA0/Xprefix_pair/Xpp10/a_20_64# CLA0/pb1 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1124 CLA0/p10 CLA0/pb0 CLA0/Xprefix_pair/Xpp10/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1125 CLA0/p10 CLA0/pb1 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1126 CLA0/Xprefix_pair/Xgp10/a_6_21# CLA0/gb0 CLA0/g10 vss nfet w=0.36u l=0.18u
++  ad=1.1664p pd=7.56u as=0.6804p ps=4.32u
+M1127 CLA0/Xprefix_pair/Xgp10/a_20_64# CLA0/pb1 CLA0/g10 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=1.5552p ps=7.2u
+M1128 vss CLA0/gb1 CLA0/Xprefix_pair/Xgp10/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1129 vdd CLA0/gb0 CLA0/Xprefix_pair/Xgp10/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1130 CLA0/g10 CLA0/pb1 CLA0/Xprefix_pair/Xgp10/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1131 CLA0/g10 CLA0/gb1 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1132 s0 CLA0/Xsum_output/Xs0/a_20_22# vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.486p ps=3.24u
+M1133 c0 CLA0/x0 CLA0/Xsum_output/Xs0/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.3402p ps=2.16u
+M1134 CLA0/Xsum_output/Xs0/a_20_22# CLA0/xb0 c0 vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1135 s0 CLA0/Xsum_output/Xs0/a_20_22# vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.7776p ps=3.6u
+M1136 CLA0/cb0 CLA0/x0 CLA0/Xsum_output/Xs0/a_20_22# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+M1137 CLA0/Xsum_output/Xs0/a_20_22# CLA0/xb0 CLA0/cb0 vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.486p ps=3.24u
+M1138 CLA0/cb0 c0 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1139 CLA0/cb0 c0 vss vss nfet w=0.36u l=0.18u
++  ad=0.972p pd=6.48u as=0 ps=0
+M1140 CLA0/cb0_c4 c0 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1141 CLA0/cb0_c4 c0 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1142 s1 CLA0/Xsum1/Xs0/a_20_22# vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1143 CLA0/x1 CLA0/c1 CLA0/Xsum1/Xs0/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.972p pd=6.48u as=0.6804p ps=4.32u
+M1144 CLA0/Xsum1/Xs0/a_20_22# CLA0/cb1 CLA0/x1 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=1.5552p ps=7.2u
+M1145 s1 CLA0/Xsum1/Xs0/a_20_22# vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1146 CLA0/xb1 CLA0/c1 CLA0/Xsum1/Xs0/a_20_22# vdd pfet w=0.72u l=0.18u
++  ad=1.944p pd=8.28u as=0 ps=0
+M1147 CLA0/Xsum1/Xs0/a_20_22# CLA0/cb1 CLA0/xb1 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=1.1664p ps=7.56u
+M1148 CLA0/x1 CLA0/xb1 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1149 b1 a1 CLA0/xb1 vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1150 CLA0/xb1 CLA0/Xleaf1/ab0 b1 vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0.7776p ps=3.6u
+M1151 CLA0/x1 CLA0/xb1 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1152 CLA0/Xleaf1/bb0 a1 CLA0/xb1 vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1153 CLA0/xb1 CLA0/Xleaf1/ab0 CLA0/Xleaf1/bb0 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.972p ps=6.48u
+M1154 CLA0/Xleaf1/bb0 b1 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1155 CLA0/Xleaf1/bb0 b1 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1156 CLA0/gb1 b1 CLA0/Xleaf1/Xg_c0/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.5832p ps=3.96u
+M1157 CLA0/gb1 a1 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1158 vdd b1 CLA0/gb1 vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1159 CLA0/Xleaf1/Xg_c0/a_20_22# a1 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1160 vss b1 CLA0/pb1 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.6804p ps=4.32u
+M1161 CLA0/Xleaf1/Xp_c0/a_20_64# a1 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1162 CLA0/pb1 b1 CLA0/Xleaf1/Xp_c0/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1163 CLA0/pb1 a1 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1164 CLA0/Xleaf1/ab0 a1 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1165 CLA0/Xleaf1/ab0 a1 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1166 s2 CLA0/Xsum2/Xs0/a_20_22# vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1167 CLA0/x2 CLA0/c2 CLA0/Xsum2/Xs0/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.972p pd=6.48u as=0.6804p ps=4.32u
+M1168 CLA0/Xsum2/Xs0/a_20_22# CLA0/cb2 CLA0/x2 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=1.5552p ps=7.2u
+M1169 s2 CLA0/Xsum2/Xs0/a_20_22# vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1170 CLA0/xb2 CLA0/c2 CLA0/Xsum2/Xs0/a_20_22# vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1171 CLA0/Xsum2/Xs0/a_20_22# CLA0/cb2 CLA0/xb2 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.972p ps=6.48u
+M1172 s3 CLA0/Xsum3/Xs0/a_20_22# vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1173 CLA0/c3 CLA0/x3 CLA0/Xsum3/Xs0/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.6804p ps=4.32u
+M1174 CLA0/Xsum3/Xs0/a_20_22# CLA0/xb3 CLA0/c3 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1175 s3 CLA0/Xsum3/Xs0/a_20_22# vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1176 CLA0/cb3 CLA0/x3 CLA0/Xsum3/Xs0/a_20_22# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1177 CLA0/Xsum3/Xs0/a_20_22# CLA0/xb3 CLA0/cb3 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1178 CLA1/Xleaf_pg_buffered/ab2 a6 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1179 CLA1/Xleaf_pg_buffered/ab2 a6 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1180 CLA1/xb2 CLA1/x2 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1181 CLA1/x2 CLA1/Xleaf_pg_buffered/Xxor2/a_20_22# vss vss nfet w=0.36u l=0.18u
++  ad=0.972p pd=6.48u as=0 ps=0
+M1182 b6 a6 CLA1/Xleaf_pg_buffered/Xxor2/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.6804p ps=4.32u
+M1183 CLA1/Xleaf_pg_buffered/Xxor2/a_20_22# CLA1/Xleaf_pg_buffered/ab2 b6 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0.7776p ps=3.6u
+M1184 CLA1/xb2 CLA1/x2 vss vss nfet w=0.36u l=0.18u
++  ad=0.972p pd=6.48u as=0 ps=0
+M1185 CLA1/x2 CLA1/Xleaf_pg_buffered/Xxor2/a_20_22# vdd vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1186 CLA1/Xleaf_pg_buffered/bb2 a6 CLA1/Xleaf_pg_buffered/Xxor2/a_20_22# vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1187 CLA1/Xleaf_pg_buffered/Xxor2/a_20_22# CLA1/Xleaf_pg_buffered/ab2 CLA1/Xleaf_pg_buffered/bb2 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.972p ps=6.48u
+M1188 CLA1/Xleaf_pg_buffered/bb2 b6 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1189 CLA1/Xleaf_pg_buffered/bb2 b6 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1190 CLA1/gb2 b6 CLA1/Xleaf_pg_buffered/Xg_c2/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.5832p ps=3.96u
+M1191 CLA1/gb2 a6 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1192 vdd b6 CLA1/gb2 vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1193 CLA1/Xleaf_pg_buffered/Xg_c2/a_20_22# a6 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1194 vss b6 CLA1/pb2 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.6804p ps=4.32u
+M1195 CLA1/Xleaf_pg_buffered/Xp_c2/a_20_64# a6 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1196 CLA1/pb2 b6 CLA1/Xleaf_pg_buffered/Xp_c2/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1197 CLA1/pb2 a6 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1198 vss CLA1/g10 CLA1/Xcarry_out/Xgb30/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.5832p ps=3.96u
+M1199 vdd CLA1/p32 CLA1/Xcarry_out/Xgb30/a_6_64# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=1.944p ps=8.28u
+M1200 CLA1/Xcarry_out/gb30 CLA1/g32 vss vss nfet w=0.36u l=0.18u
++  ad=0.972p pd=6.48u as=0 ps=0
+M1201 CLA1/Xcarry_out/Xgb30/a_6_64# CLA1/g10 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1202 CLA1/Xcarry_out/Xgb30/a_20_22# CLA1/p32 CLA1/Xcarry_out/gb30 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1203 CLA1/Xcarry_out/gb30 CLA1/g32 CLA1/Xcarry_out/Xgb30/a_6_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1204 CLA1/Xcarry_out/pb30 CLA1/p10 CLA1/Xcarry_out/Xpb30/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.5832p ps=3.96u
+M1205 CLA1/Xcarry_out/pb30 CLA1/p32 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1206 vdd CLA1/p10 CLA1/Xcarry_out/pb30 vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1207 CLA1/Xcarry_out/Xpb30/a_20_22# CLA1/p32 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1208 CLA1/Xcarry_out/Xc4/a_6_21# CLA1/cb0_c4 c8 vss nfet w=0.36u l=0.18u
++  ad=1.1664p pd=7.56u as=0.6804p ps=4.32u
+M1209 CLA1/Xcarry_out/Xc4/a_20_64# CLA1/Xcarry_out/pb30 c8 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=1.5552p ps=7.2u
+M1210 vss CLA1/Xcarry_out/gb30 CLA1/Xcarry_out/Xc4/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1211 vdd CLA1/cb0_c4 CLA1/Xcarry_out/Xc4/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1212 c8 CLA1/Xcarry_out/pb30 CLA1/Xcarry_out/Xc4/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1213 c8 CLA1/Xcarry_out/gb30 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1214 CLA1/Xcarry_bit0/Xc1/a_6_21# CLA1/cb0 CLA1/c1 vss nfet w=0.36u l=0.18u
++  ad=1.1664p pd=7.56u as=0.6804p ps=4.32u
+M1215 CLA1/Xcarry_bit0/Xc1/a_20_64# CLA1/pb0 CLA1/c1 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=1.5552p ps=7.2u
+M1216 vss CLA1/gb0 CLA1/Xcarry_bit0/Xc1/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1217 vdd CLA1/cb0 CLA1/Xcarry_bit0/Xc1/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1218 CLA1/c1 CLA1/pb0 CLA1/Xcarry_bit0/Xc1/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1219 CLA1/c1 CLA1/gb0 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1220 CLA1/cb1 CLA1/c1 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1221 CLA1/cb1 CLA1/c1 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1222 vss CLA1/pb2 CLA1/p32 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.6804p ps=4.32u
+M1223 CLA1/Xprefix32/Xpp10/a_20_64# CLA1/xb3 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1224 CLA1/p32 CLA1/pb2 CLA1/Xprefix32/Xpp10/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1225 CLA1/p32 CLA1/xb3 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1226 CLA1/Xprefix32/Xgp10/a_6_21# CLA1/gb2 CLA1/g32 vss nfet w=0.36u l=0.18u
++  ad=1.1664p pd=7.56u as=0.6804p ps=4.32u
+M1227 CLA1/Xprefix32/Xgp10/a_20_64# CLA1/xb3 CLA1/g32 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=1.5552p ps=7.2u
+M1228 vss CLA1/gb3 CLA1/Xprefix32/Xgp10/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1229 vdd CLA1/gb2 CLA1/Xprefix32/Xgp10/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1230 CLA1/g32 CLA1/xb3 CLA1/Xprefix32/Xgp10/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1231 CLA1/g32 CLA1/gb3 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1232 vss CLA1/pb1 CLA1/p21 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.6804p ps=4.32u
+M1233 CLA1/Xprefix21/Xpp10/a_20_64# CLA1/pb2 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1234 CLA1/p21 CLA1/pb1 CLA1/Xprefix21/Xpp10/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1235 CLA1/p21 CLA1/pb2 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1236 CLA1/Xprefix21/Xgp10/a_6_21# CLA1/gb1 CLA1/g21 vss nfet w=0.36u l=0.18u
++  ad=1.1664p pd=7.56u as=0.6804p ps=4.32u
+M1237 CLA1/Xprefix21/Xgp10/a_20_64# CLA1/pb2 CLA1/g21 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=1.5552p ps=7.2u
+M1238 vss CLA1/gb2 CLA1/Xprefix21/Xgp10/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1239 vdd CLA1/gb1 CLA1/Xprefix21/Xgp10/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1240 CLA1/g21 CLA1/pb2 CLA1/Xprefix21/Xgp10/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1241 CLA1/g21 CLA1/gb2 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1242 vss CLA1/c1 CLA1/Xcarry3/Xcb2/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.5832p ps=3.96u
+M1243 vdd CLA1/p21 CLA1/Xcarry3/Xcb2/a_6_64# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=1.944p ps=8.28u
+M1244 CLA1/cb3 CLA1/g21 vss vss nfet w=0.36u l=0.18u
++  ad=1.458p pd=9.72u as=0 ps=0
+M1245 CLA1/Xcarry3/Xcb2/a_6_64# CLA1/c1 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1246 CLA1/Xcarry3/Xcb2/a_20_22# CLA1/p21 CLA1/cb3 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1247 CLA1/cb3 CLA1/g21 CLA1/Xcarry3/Xcb2/a_6_64# vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1248 CLA1/c3 CLA1/cb3 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1249 CLA1/c3 CLA1/cb3 vss vss nfet w=0.36u l=0.18u
++  ad=0.972p pd=6.48u as=0 ps=0
+M1250 CLA1/Xleaf_g_buffered/ab3 a7 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1251 CLA1/Xleaf_g_buffered/ab3 a7 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1252 CLA1/xb3 CLA1/x3 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1253 CLA1/x3 CLA1/Xleaf_g_buffered/Xxor3/a_20_22# vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1254 b7 a7 CLA1/Xleaf_g_buffered/Xxor3/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.6804p ps=4.32u
+M1255 CLA1/Xleaf_g_buffered/Xxor3/a_20_22# CLA1/Xleaf_g_buffered/ab3 b7 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0.7776p ps=3.6u
+M1256 CLA1/xb3 CLA1/x3 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1257 CLA1/x3 CLA1/Xleaf_g_buffered/Xxor3/a_20_22# vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1258 CLA1/Xleaf_g_buffered/bb3 a7 CLA1/Xleaf_g_buffered/Xxor3/a_20_22# vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1259 CLA1/Xleaf_g_buffered/Xxor3/a_20_22# CLA1/Xleaf_g_buffered/ab3 CLA1/Xleaf_g_buffered/bb3 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.972p ps=6.48u
+M1260 CLA1/Xleaf_g_buffered/bb3 b7 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1261 CLA1/Xleaf_g_buffered/bb3 b7 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1262 CLA1/gb3 b7 CLA1/Xleaf_g_buffered/Xg_c3/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.5832p ps=3.96u
+M1263 CLA1/gb3 a7 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1264 vdd b7 CLA1/gb3 vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1265 CLA1/Xleaf_g_buffered/Xg_c3/a_20_22# a7 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1266 vss CLA1/c0 CLA1/Xcarry_pair/Xcb2/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.5832p ps=3.96u
+M1267 vdd CLA1/p10 CLA1/Xcarry_pair/Xcb2/a_6_64# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=1.944p ps=8.28u
+M1268 CLA1/cb2 CLA1/g10 vss vss nfet w=0.36u l=0.18u
++  ad=0.972p pd=6.48u as=0 ps=0
+M1269 CLA1/Xcarry_pair/Xcb2/a_6_64# CLA1/c0 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1270 CLA1/Xcarry_pair/Xcb2/a_20_22# CLA1/p10 CLA1/cb2 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1271 CLA1/cb2 CLA1/g10 CLA1/Xcarry_pair/Xcb2/a_6_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1272 CLA1/c2 CLA1/cb2 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1273 CLA1/c2 CLA1/cb2 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1274 CLA1/x0 CLA1/xb0 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1275 b4 a4 CLA1/xb0 vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.6804p ps=4.32u
+M1276 CLA1/xb0 CLA1/Xleaf_pg/ab0 b4 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0.7776p ps=3.6u
+M1277 CLA1/x0 CLA1/xb0 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1278 CLA1/Xleaf_pg/bb0 a4 CLA1/xb0 vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1279 CLA1/xb0 CLA1/Xleaf_pg/ab0 CLA1/Xleaf_pg/bb0 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.972p ps=6.48u
+M1280 CLA1/Xleaf_pg/bb0 b4 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1281 CLA1/Xleaf_pg/bb0 b4 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1282 CLA1/gb0 b4 CLA1/Xleaf_pg/Xg_c0/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.5832p ps=3.96u
+M1283 CLA1/gb0 a4 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1284 vdd b4 CLA1/gb0 vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1285 CLA1/Xleaf_pg/Xg_c0/a_20_22# a4 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1286 vss b4 CLA1/pb0 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.6804p ps=4.32u
+M1287 CLA1/Xleaf_pg/Xp_c0/a_20_64# a4 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1288 CLA1/pb0 b4 CLA1/Xleaf_pg/Xp_c0/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1289 CLA1/pb0 a4 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1290 CLA1/Xleaf_pg/ab0 a4 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1291 CLA1/Xleaf_pg/ab0 a4 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1292 vss CLA1/pb0 CLA1/p10 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.6804p ps=4.32u
+M1293 CLA1/Xprefix_pair/Xpp10/a_20_64# CLA1/pb1 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1294 CLA1/p10 CLA1/pb0 CLA1/Xprefix_pair/Xpp10/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1295 CLA1/p10 CLA1/pb1 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1296 CLA1/Xprefix_pair/Xgp10/a_6_21# CLA1/gb0 CLA1/g10 vss nfet w=0.36u l=0.18u
++  ad=1.1664p pd=7.56u as=0.6804p ps=4.32u
+M1297 CLA1/Xprefix_pair/Xgp10/a_20_64# CLA1/pb1 CLA1/g10 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=1.5552p ps=7.2u
+M1298 vss CLA1/gb1 CLA1/Xprefix_pair/Xgp10/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1299 vdd CLA1/gb0 CLA1/Xprefix_pair/Xgp10/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1300 CLA1/g10 CLA1/pb1 CLA1/Xprefix_pair/Xgp10/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1301 CLA1/g10 CLA1/gb1 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1302 s4 CLA1/Xsum_output/Xs0/a_20_22# vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1303 CLA1/c0 CLA1/x0 CLA1/Xsum_output/Xs0/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=2.025p pd=10.44u as=0.6804p ps=4.32u
+M1304 CLA1/Xsum_output/Xs0/a_20_22# CLA1/xb0 CLA1/c0 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=3.2076p ps=14.76u
+M1305 s4 CLA1/Xsum_output/Xs0/a_20_22# vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1306 CLA1/cb0 CLA1/x0 CLA1/Xsum_output/Xs0/a_20_22# vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1307 CLA1/Xsum_output/Xs0/a_20_22# CLA1/xb0 CLA1/cb0 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.972p ps=6.48u
+M1308 CLA1/cb0 CLA1/c0 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1309 CLA1/cb0 CLA1/c0 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1310 CLA1/cb0_c4 CLA1/c0 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1311 CLA1/cb0_c4 CLA1/c0 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1312 s5 CLA1/Xsum1/Xs0/a_20_22# vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1313 CLA1/x1 CLA1/c1 CLA1/Xsum1/Xs0/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.972p pd=6.48u as=0.6804p ps=4.32u
+M1314 CLA1/Xsum1/Xs0/a_20_22# CLA1/cb1 CLA1/x1 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=1.5552p ps=7.2u
+M1315 s5 CLA1/Xsum1/Xs0/a_20_22# vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1316 CLA1/xb1 CLA1/c1 CLA1/Xsum1/Xs0/a_20_22# vdd pfet w=0.72u l=0.18u
++  ad=1.944p pd=8.28u as=0 ps=0
+M1317 CLA1/Xsum1/Xs0/a_20_22# CLA1/cb1 CLA1/xb1 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=1.1664p ps=7.56u
+M1318 CLA1/x1 CLA1/xb1 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1319 b5 a5 CLA1/xb1 vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1320 CLA1/xb1 CLA1/Xleaf1/ab0 b5 vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0.7776p ps=3.6u
+M1321 CLA1/x1 CLA1/xb1 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1322 CLA1/Xleaf1/bb0 a5 CLA1/xb1 vdd pfet w=0.72u l=0.18u
++  ad=1.5552p pd=7.2u as=0 ps=0
+M1323 CLA1/xb1 CLA1/Xleaf1/ab0 CLA1/Xleaf1/bb0 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.972p ps=6.48u
+M1324 CLA1/Xleaf1/bb0 b5 vdd vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1325 CLA1/Xleaf1/bb0 b5 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1326 CLA1/gb1 b5 CLA1/Xleaf1/Xg_c0/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.5832p ps=3.96u
+M1327 CLA1/gb1 a5 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1328 vdd b5 CLA1/gb1 vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1329 CLA1/Xleaf1/Xg_c0/a_20_22# a5 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1330 vss b5 CLA1/pb1 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.6804p ps=4.32u
+M1331 CLA1/Xleaf1/Xp_c0/a_20_64# a5 vdd vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1332 CLA1/pb1 b5 CLA1/Xleaf1/Xp_c0/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1333 CLA1/pb1 a5 vss vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1334 CLA1/Xleaf1/ab0 a5 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1335 CLA1/Xleaf1/ab0 a5 vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1336 s6 CLA1/Xsum2/Xs0/a_20_22# vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1337 CLA1/x2 CLA1/c2 CLA1/Xsum2/Xs0/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.6804p ps=4.32u
+M1338 CLA1/Xsum2/Xs0/a_20_22# CLA1/cb2 CLA1/x2 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1339 s6 CLA1/Xsum2/Xs0/a_20_22# vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1340 CLA1/xb2 CLA1/c2 CLA1/Xsum2/Xs0/a_20_22# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1341 CLA1/Xsum2/Xs0/a_20_22# CLA1/cb2 CLA1/xb2 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1342 s7 CLA1/Xsum3/Xs0/a_20_22# vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0 ps=0
+M1343 CLA1/c3 CLA1/x3 CLA1/Xsum3/Xs0/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0.6804p ps=4.32u
+M1344 CLA1/Xsum3/Xs0/a_20_22# CLA1/xb3 CLA1/c3 vdd pfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0 ps=0
+M1345 s7 CLA1/Xsum3/Xs0/a_20_22# vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0 ps=0
+M1346 CLA1/cb3 CLA1/x3 CLA1/Xsum3/Xs0/a_20_22# vdd pfet w=0.72u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1347 CLA1/Xsum3/Xs0/a_20_22# CLA1/xb3 CLA1/cb3 vss nfet w=0.36u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+
+
+C0 CLA1/gb3 b7 0.13099f
+C1 CLA0/cb2 vdd 0.26487f
+C2 a1 CLA0/xb1 0.21724f
+C3 CLA0/Xcarry3/Xcb2/a_6_64# CLA0/g21 0.00108f
+C4 vss CLA0/cb0 0.27458f
+C5 CLA0/cb2 CLA0/c1 0.01177f
+C6 CLA1/Xcarry_out/gb30 CLA1/cb0_c4 0.05301f
+C7 CLA1/g10 CLA1/xb2 0.01177f
+C8 CLA1/xb3 CLA1/Xsum3/Xs0/a_20_22# 0.15806f
+C9 CLA1/pb1 vdd 0.23002f
+C10 CLA0/cb2 s2 0.01177f
+C11 CLA1/p32 CLA1/Xcarry_out/gb30 0.05912f
+C12 CLA0/gb1 vdd 0.25384f
+C13 simd_mode vdd 0.08391f
+C14 CLA1/c3 CLA1/x3 0.1211f
+C15 CLA0/Xprefix21/Xgp10/a_20_64# CLA0/g21 0
+C16 vdd CLA1/c1 0.41864f
+C17 CLA0/g10 CLA0/xb2 0.01177f
+C18 CLA1/pb0 CLA1/Xleaf_pg/ab0 0.28178f
+C19 vss CLA1/Xsum1/Xs0/a_20_22# 0.06137f
+C20 CLA0/cb0 CLA0/gb0 0.20276f
+C21 CLA0/cb0 CLA0/Xsum_output/Xs0/a_20_22# 0.01338f
+C22 CLA1/Xsum_output/Xs0/a_20_22# s4 0.16642f
+C23 vss CLA1/gb1 0.2295f
+C24 vdd CLA0/c1 0.41864f
+C25 CLA0/c2 CLA0/x2 0.06502f
+C26 CLA0/g10 CLA0/Xprefix_pair/Xgp10/a_6_21# 0.0312f
+C27 c0 CLA0/Xcarry_pair/Xcb2/a_6_64# 0.03788f
+C28 vdd s2 0.11169f
+C29 CLA0/xb0 CLA0/Xleaf_pg/ab0 0.15806f
+C30 s0 CLA0/x0 0.05301f
+C31 CLA0/Xleaf_g_buffered/Xxor3/a_20_22# b3 0.01133f
+C32 CLA1/Xleaf_pg_buffered/ab2 CLA1/Xleaf_pg_buffered/bb2 0.00496f
+C33 vss c4 0.07389f
+C34 CLA0/xb0 CLA0/cb0_c4 0.01154f
+C35 CLA0/x2 CLA0/gb2 0.01177f
+C36 vss CLA0/Xprefix32/Xgp10/a_6_21# 0.35405f
+C37 vdd CLA0/p32 0.18387f
+C38 CLA1/p10 CLA1/Xcarry_pair/Xcb2/a_20_22# 0.00187f
+C39 vss c8 0.01606f
+C40 CLA1/gb1 CLA1/xb2 0.01177f
+C41 CLA1/c0 CLA1/xb1 0.05301f
+C42 b3 CLA0/Xleaf_g_buffered/bb3 0.242f
+C43 CLA1/Xleaf1/ab0 vss 0.06936f
+C44 CLA1/Xleaf_g_buffered/Xxor3/a_20_22# CLA1/Xleaf_g_buffered/ab3 0.15806f
+C45 vss CLA1/cb0 0.27458f
+C46 CLA0/pb2 CLA0/g21 0.11856f
+C47 CLA1/pb1 CLA1/x1 0.15902f
+C48 vdd GATE/nand_out 0.22337f
+C49 CLA1/gb2 a6 0.01286f
+C50 a5 CLA1/pb1 0.1486f
+C51 CLA1/g32 vdd 0.23196f
+C52 vss CLA0/Xcarry_out/gb30 0.22819f
+C53 vss CLA1/x3 0.11406f
+C54 GATE/a_45_24# GATE/simd_mode_b 0
+C55 a0 vdd 0.23514f
+C56 CLA0/cb2 CLA0/cb1 0.02355f
+C57 CLA0/xb0 CLA0/Xleaf_pg/bb0 0.01338f
+C58 CLA1/x1 CLA1/c1 0.621f
+C59 CLA1/x1 vdd 0.19181f
+C60 CLA1/Xleaf_pg_buffered/ab2 b6 0.1011f
+C61 a5 vdd 0.23514f
+C62 CLA0/Xcarry_out/Xgb30/a_6_64# vdd 0.09177f
+C63 CLA1/gb2 CLA1/xb3 0.02332f
+C64 CLA1/cb0_c4 CLA1/xb1 0.01154f
+C65 CLA0/Xprefix32/Xgp10/a_6_21# CLA0/g32 0.0312f
+C66 CLA0/xb3 vdd 0.3294f
+C67 CLA1/pb2 CLA1/Xleaf_pg_buffered/Xp_c2/a_20_64# 0
+C68 CLA0/gb3 CLA0/x3 0.05301f
+C69 CLA0/g10 CLA0/Xprefix_pair/Xgp10/a_20_64# 0
+C70 vdd CLA1/c3 0.15975f
+C71 CLA0/cb1 vdd 0.24912f
+C72 CLA1/g10 CLA1/p21 0.01177f
+C73 CLA0/cb1 CLA0/c1 0.49021f
+C74 vss CLA0/pb1 0.33834f
+C75 vss a7 0.27145f
+C76 CLA0/Xcarry_out/Xgb30/a_6_64# CLA0/p32 0.03788f
+C77 vss CLA0/Xleaf_pg_buffered/Xxor2/a_20_22# 0.06137f
+C78 CLA0/xb3 CLA0/p32 0.08124f
+C79 CLA0/Xleaf1/bb0 CLA0/pb1 0.05301f
+C80 CLA0/Xcarry_out/gb30 CLA0/g32 0.1375f
+C81 CLA1/Xleaf_pg_buffered/Xxor2/a_20_22# a6 0.18521f
+C82 CLA0/cb2 vss 0.27849f
+C83 CLA0/x1 CLA0/xb1 0.32571f
+C84 CLA0/Xcarry3/Xcb2/a_6_64# CLA0/p21 0.03788f
+C85 CLA0/x2 CLA0/pb2 0.1753f
+C86 CLA1/cb1 CLA1/xb1 0.05797f
+C87 CLA1/x3 CLA1/Xsum3/Xs0/a_20_22# 0.18521f
+C88 CLA1/pb1 vss 0.33834f
+C89 CLA0/gb0 CLA0/pb1 0.02286f
+C90 CLA0/p10 CLA0/pb1 0.08124f
+C91 vss CLA0/gb1 0.2295f
+C92 CLA1/g10 CLA1/x2 0.01177f
+C93 vss simd_mode 0.06705f
+C94 a5 CLA1/x1 0.05965f
+C95 b6 CLA1/Xleaf_pg_buffered/bb2 0.242f
+C96 CLA0/x2 CLA0/c3 0.05301f
+C97 CLA0/gb3 CLA0/gb2 0.29974f
+C98 CLA0/g10 CLA0/Xcarry_out/gb30 0.05572f
+C99 vss CLA1/c1 0.28435f
+C100 vss vdd 20.26614f
+C101 vss CLA1/Xcarry_out/Xc4/a_6_21# 0.35405f
+C102 CLA1/Xcarry_pair/Xcb2/a_6_64# vdd 0.09177f
+C103 CLA0/cb2 CLA0/p10 0.05912f
+C104 vss CLA0/c1 0.28435f
+C105 CLA0/Xleaf_g_buffered/Xxor3/a_20_22# CLA0/Xleaf_g_buffered/ab3 0.15806f
+C106 CLA1/pb1 CLA1/xb2 0.01177f
+C107 CLA0/xb0 c0 0.38335f
+C108 CLA0/Xleaf_g_buffered/Xg_c3/a_20_22# b3 0.00126f
+C109 CLA1/xb3 s7 0.01177f
+C110 vss s2 0.01759f
+C111 CLA0/Xleaf1/bb0 vdd 0.09577f
+C112 CLA0/gb1 CLA0/gb0 0.24006f
+C113 CLA1/xb2 CLA1/c1 0.05301f
+C114 CLA1/xb2 vdd 0.14483f
+C115 CLA0/gb0 vdd 0.25384f
+C116 vss CLA0/p32 0.21352f
+C117 a4 CLA1/Xleaf_pg/bb0 0.12094f
+C118 CLA0/Xsum_output/Xs0/a_20_22# vdd 0.23027f
+C119 CLA0/Xleaf_g_buffered/ab3 CLA0/Xleaf_g_buffered/bb3 0.00496f
+C120 CLA0/gb0 CLA0/c1 0.03834f
+C121 CLA0/p10 vdd 0.18362f
+C122 CLA1/gb1 CLA1/gb2 0.2846f
+C123 CLA1/Xsum_output/Xs0/a_20_22# CLA1/c0 0.01133f
+C124 CLA0/p10 CLA0/c1 0.10139f
+C125 CLA0/Xsum2/Xs0/a_20_22# CLA0/x2 0.01133f
+C126 CLA0/g10 CLA0/pb1 0.11856f
+C127 CLA0/Xleaf_pg_buffered/bb2 CLA0/Xleaf_pg_buffered/Xxor2/a_20_22# 0.01338f
+C128 CLA0/pb2 CLA0/p21 0.08124f
+C129 a4 b4 0.51719f
+C130 vss GATE/nand_out 0.08329f
+C131 CLA1/pb2 a6 0.13782f
+C132 vdd CLA1/Xleaf_pg/ab0 0.23253f
+C133 CLA1/c0 CLA1/g10 0.21529f
+C134 vss CLA1/g32 0.1217f
+C135 CLA1/xb3 CLA1/cb0_c4 0.01177f
+C136 a0 vss 0.34896f
+C137 CLA0/cb2 CLA0/g10 0.1375f
+C138 c4 CLA0/Xcarry_out/pb30 0.11856f
+C139 vdd CLA0/g32 0.23196f
+C140 CLA1/p32 CLA1/xb3 0.08124f
+C141 CLA0/p10 CLA0/p32 0.23829f
+C142 CLA0/c2 CLA0/xb1 0.06759f
+C143 b2 CLA0/Xleaf_pg_buffered/Xxor2/a_20_22# 0.01133f
+C144 CLA1/x1 vss 0.14041f
+C145 s4 vdd 0.11169f
+C146 a5 vss 0.34896f
+C147 CLA0/Xleaf_pg/ab0 CLA0/pb0 0.28178f
+C148 vdd CLA1/Xsum3/Xs0/a_20_22# 0.23027f
+C149 CLA0/Xsum3/Xs0/a_20_22# vdd 0.23027f
+C150 CLA0/g10 CLA0/gb1 0.03834f
+C151 CLA0/Xcarry_out/Xc4/a_6_21# CLA0/cb0_c4 0.01378f
+C152 CLA0/xb0 b0 0.01133f
+C153 CLA0/cb0_c4 CLA0/g21 0.01154f
+C154 CLA0/cb0_c4 CLA0/pb0 0.01131f
+C155 CLA1/pb2 CLA1/xb3 0.36954f
+C156 vss CLA0/xb3 0.29662f
+C157 CLA0/x2 CLA0/g21 0.04508f
+C158 vss CLA1/c3 0.10758f
+C159 a0 CLA0/gb0 0.16504f
+C160 vdd a3 0.21756f
+C161 CLA0/Xleaf_pg_buffered/bb2 vdd 0.09577f
+C162 CLA1/Xleaf_g_buffered/Xxor3/a_20_22# CLA1/x3 0.16642f
+C163 vss CLA0/cb1 0.08595f
+C164 CLA0/g10 vdd 0.265f
+C165 CLA1/pb0 CLA1/cb0_c4 0.01131f
+C166 CLA1/x0 CLA1/xb0 1.1305f
+C167 CLA1/gb3 CLA1/xb3 0.04522f
+C168 CLA0/g10 CLA0/c1 0.01154f
+C169 CLA1/pb0 CLA1/Xcarry_bit0/Xc1/a_6_21# 0.01282f
+C170 CLA1/g10 CLA1/cb0_c4 0.08474f
+C171 CLA0/xb0 CLA0/x0 1.1305f
+C172 CLA0/Xleaf_pg_buffered/Xg_c2/a_20_22# b2 0.00126f
+C173 CLA1/g10 CLA1/p32 0.01177f
+C174 b2 vdd 0.15975f
+C175 b1 CLA0/Xleaf1/ab0 0.1011f
+C176 CLA1/gb0 CLA1/cb0_c4 0.07377f
+C177 CLA1/xb2 CLA1/c3 0.06782f
+C178 CLA0/p10 CLA0/xb3 0.05301f
+C179 CLA1/gb0 CLA1/Xcarry_bit0/Xc1/a_6_21# 0.00366f
+C180 CLA0/g10 CLA0/p32 0.01177f
+C181 CLA0/cb0 CLA0/Xcarry_bit0/Xc1/a_6_21# 0.01378f
+C182 s1 vdd 0.11169f
+C183 CLA1/pb1 CLA1/p21 0.10329f
+C184 CLA0/Xleaf_pg/bb0 CLA0/pb0 0.05301f
+C185 CLA1/c0 c4 0.17489f
+C186 CLA1/xb1 CLA1/Xleaf1/bb0 0.01338f
+C187 s3 c4 0.09204f
+C188 CLA1/Xcarry_out/Xgb30/a_20_22# CLA1/p32 0.00187f
+C189 s1 CLA0/c1 0.05301f
+C190 CLA1/Xprefix32/Xgp10/a_6_21# CLA1/xb3 0.01282f
+C191 a1 CLA0/pb1 0.1486f
+C192 CLA0/Xcarry_out/Xgb30/a_6_64# CLA0/g32 0.00108f
+C193 CLA1/Xleaf_g_buffered/Xxor3/a_20_22# a7 0.18521f
+C194 c8 s7 0.09204f
+C195 CLA1/p21 CLA1/c1 0.07319f
+C196 CLA1/p21 vdd 0.15153f
+C197 CLA0/xb3 CLA0/g32 0.11856f
+C198 c0 CLA0/Xcarry_pair/Xcb2/a_20_22# 0.00126f
+C199 CLA1/Xcarry_out/Xpb30/a_20_22# CLA1/p32 0.00187f
+C200 CLA0/p32 CLA0/Xprefix32/Xpp10/a_20_64# 0
+C201 CLA1/c0 CLA1/cb0 0.41584f
+C202 CLA0/x2 CLA0/cb0_c4 0.05988f
+C203 CLA1/gb1 CLA1/cb0_c4 0.01177f
+C204 CLA0/xb3 CLA0/Xsum3/Xs0/a_20_22# 0.15806f
+C205 CLA0/gb2 CLA0/Xprefix21/Xgp10/a_6_21# 0.00366f
+C206 CLA1/c2 CLA1/c1 0.05965f
+C207 CLA1/x3 s7 0.05301f
+C208 CLA1/c3 CLA1/Xsum3/Xs0/a_20_22# 0.01133f
+C209 vdd CLA1/c2 0.23243f
+C210 vss CLA0/Xleaf1/bb0 0.12404f
+C211 a0 CLA0/Xleaf_pg/Xg_c0/a_20_22# 0.00187f
+C212 a1 CLA0/gb1 0.16504f
+C213 CLA0/g10 CLA0/Xcarry_out/Xgb30/a_6_64# 0.03788f
+C214 CLA0/Xleaf_pg_buffered/Xp_c2/a_20_64# CLA0/pb2 0
+C215 CLA0/g10 CLA0/xb3 0.01177f
+C216 vdd CLA1/gb2 0.25384f
+C217 vss CLA0/gb0 0.2295f
+C218 vss CLA1/xb2 0.17344f
+C219 CLA0/c2 CLA0/xb2 0.33691f
+C220 a1 vdd 0.23514f
+C221 vss CLA0/Xsum_output/Xs0/a_20_22# 0.06137f
+C222 CLA1/gb1 CLA1/pb2 0.01177f
+C223 CLA1/Xleaf_g_buffered/Xxor3/a_20_22# vdd 0.23027f
+C224 vss CLA0/p10 0.22579f
+C225 c8 CLA1/cb0_c4 0.10186f
+C226 CLA0/Xleaf_pg/bb0 CLA0/Xleaf_pg/ab0 0.00496f
+C227 vdd CLA1/x2 0.22643f
+C228 b1 CLA0/xb1 0.01133f
+C229 vdd CLA0/Xcarry_out/pb30 0.20471f
+C230 CLA0/xb2 CLA0/gb2 0.04522f
+C231 CLA1/Xcarry_out/pb30 c8 0.11856f
+C232 CLA1/cb1 CLA1/Xsum1/Xs0/a_20_22# 0.15806f
+C233 CLA1/cb0 CLA1/cb0_c4 0.04508f
+C234 a2 CLA0/Xleaf_pg_buffered/Xxor2/a_20_22# 0.18521f
+C235 s0 vdd 0.11169f
+C236 CLA1/cb0 CLA1/Xcarry_bit0/Xc1/a_6_21# 0.01378f
+C237 vss CLA1/Xleaf_pg/ab0 0.06936f
+C238 CLA1/pb0 CLA1/Xleaf_pg/bb0 0.05301f
+C239 CLA1/cb3 CLA1/xb3 0.02827f
+C240 b5 CLA1/Xleaf1/bb0 0.242f
+C241 CLA1/g10 CLA1/cb2 0.1375f
+C242 vss CLA0/g32 0.1217f
+C243 s1 CLA0/cb1 0.01177f
+C244 CLA0/Xleaf_g_buffered/ab3 b3 0.1011f
+C245 CLA0/Xcarry_out/pb30 CLA0/p32 0.00108f
+C246 vss s4 0.01759f
+C247 vss CLA1/Xsum3/Xs0/a_20_22# 0.06137f
+C248 b4 CLA1/pb0 0.14836f
+C249 vss CLA0/Xsum3/Xs0/a_20_22# 0.06137f
+C250 c4 GATE/simd_mode_b 0.10967f
+C251 CLA0/p21 CLA0/cb0_c4 0.05988f
+C252 CLA1/g32 CLA1/gb2 0.10186f
+C253 CLA1/x1 CLA1/c2 0.01177f
+C254 vss a3 0.27145f
+C255 vss CLA0/Xleaf_pg_buffered/bb2 0.12404f
+C256 a2 CLA0/Xleaf_pg_buffered/Xg_c2/a_20_22# 0.00187f
+C257 CLA0/gb3 b3 0.13099f
+C258 CLA0/g10 vss 0.22893f
+C259 CLA1/Xleaf_pg_buffered/Xxor2/a_20_22# vdd 0.23027f
+C260 a2 vdd 0.25138f
+C261 b4 CLA1/gb0 0.17222f
+C262 CLA1/gb3 CLA1/x3 0.05301f
+C263 CLA1/Xcarry3/Xcb2/a_20_22# CLA1/c1 0.00126f
+C264 c4 CLA0/x3 0.05301f
+C265 CLA1/Xleaf_pg_buffered/Xg_c2/a_20_22# b6 0.00126f
+C266 CLA1/g10 CLA1/g21 0.01177f
+C267 CLA1/c2 CLA1/c3 0.04508f
+C268 CLA1/c0 CLA1/c1 0.02332f
+C269 CLA1/c0 vdd 0.34403f
+C270 vdd s7 0.11135f
+C271 s3 vdd 0.11135f
+C272 a4 CLA1/xb0 0.21724f
+C273 vss b2 0.38341f
+C274 CLA1/pb1 CLA1/Xleaf1/Xp_c0/a_20_64# 0
+C275 CLA0/xb0 CLA0/cb0 0.00496f
+C276 CLA0/pb2 CLA0/Xprefix21/Xgp10/a_6_21# 0.01282f
+C277 CLA1/Xleaf_pg_buffered/ab2 a6 0.36115f
+C278 CLA0/g10 CLA0/gb0 0.10186f
+C279 vss s1 0.01759f
+C280 CLA0/g10 CLA0/p10 0.08041f
+C281 CLA1/c3 CLA1/x2 0.05301f
+C282 CLA0/cb3 vdd 0.14435f
+C283 CLA0/x1 CLA0/pb1 0.15902f
+C284 CLA1/pb1 CLA1/cb0_c4 0.02309f
+C285 CLA0/cb3 CLA0/c1 0.05572f
+C286 CLA0/Xcarry3/Xcb2/a_20_22# CLA0/c1 0.00126f
+C287 CLA0/Xcarry_bit0/Xc1/a_20_64# CLA0/c1 0
+C288 b7 CLA1/Xleaf_g_buffered/bb3 0.242f
+C289 b0 CLA0/pb0 0.14836f
+C290 CLA0/Xcarry_pair/Xcb2/a_6_64# vdd 0.09177f
+C291 CLA0/xb1 CLA0/pb0 0.05631f
+C292 c0 CLA0/cb0_c4 0.08271f
+C293 CLA1/gb3 a7 0.05767f
+C294 CLA0/pb2 CLA0/xb2 0.16509f
+C295 vss CLA1/p21 0.12014f
+C296 CLA0/cb2 CLA0/x1 0.05301f
+C297 CLA1/cb0_c4 CLA1/c1 0.02332f
+C298 vdd CLA1/cb0_c4 0.1445f
+C299 CLA1/Xcarry_out/Xc4/a_6_21# CLA1/cb0_c4 0.01378f
+C300 CLA0/g10 CLA0/g32 0.2265f
+C301 CLA1/Xcarry_bit0/Xc1/a_6_21# CLA1/c1 0.0312f
+C302 CLA1/p32 vdd 0.18387f
+C303 CLA0/Xcarry_bit0/Xc1/a_6_21# CLA0/c1 0.0312f
+C304 CLA1/c0 GATE/nand_out 0.11763f
+C305 CLA1/pb1 CLA1/pb2 0.25186f
+C306 CLA1/Xprefix32/Xgp10/a_20_64# CLA1/g32 0
+C307 CLA1/Xcarry_out/pb30 vdd 0.20471f
+C308 CLA0/Xprefix32/Xgp10/a_6_21# CLA0/gb2 0.01378f
+C309 CLA1/gb1 CLA1/g21 0.10186f
+C310 CLA1/Xcarry_out/pb30 CLA1/Xcarry_out/Xc4/a_6_21# 0.01282f
+C311 CLA0/x0 CLA0/pb0 0.15856f
+C312 vss CLA1/c2 0.06936f
+C313 CLA0/gb1 CLA0/x1 0.08857f
+C314 CLA0/xb2 CLA0/c3 0.06782f
+C315 CLA1/gb1 CLA1/Xprefix21/Xgp10/a_6_21# 0.01378f
+C316 CLA1/p32 CLA1/Xprefix32/Xpp10/a_20_64# 0
+C317 CLA1/pb2 vdd 0.21378f
+C318 vss CLA1/gb2 0.22857f
+C319 CLA0/x1 vdd 0.19181f
+C320 CLA1/p10 CLA1/xb3 0.05301f
+C321 CLA1/Xleaf1/Xg_c0/a_20_22# b5 0.00126f
+C322 vss a1 0.34896f
+C323 CLA0/x1 CLA0/c1 0.621f
+C324 vss CLA1/Xleaf_g_buffered/Xxor3/a_20_22# 0.06137f
+C325 CLA1/gb3 vdd 0.22171f
+C326 vss CLA1/x2 0.18545f
+C327 vss CLA0/Xcarry_out/pb30 0.10239f
+C328 CLA1/cb1 CLA1/c1 0.49021f
+C329 CLA1/Xleaf_pg_buffered/bb2 a6 0.18082f
+C330 CLA1/xb2 CLA1/c2 0.33691f
+C331 CLA1/cb1 vdd 0.24912f
+C332 CLA0/xb3 s3 0.01177f
+C333 CLA0/Xprefix32/Xgp10/a_20_64# CLA0/g32 0
+C334 vdd CLA1/Xsum2/Xs0/a_20_22# 0.23027f
+C335 a1 CLA0/Xleaf1/bb0 0.12094f
+C336 b2 CLA0/Xleaf_pg_buffered/bb2 0.242f
+C337 simd_mode GATE/simd_mode_b 0.02781f
+C338 CLA0/Xcarry_out/Xgb30/a_20_22# CLA0/Xcarry_out/gb30 0
+C339 vss s0 0.01759f
+C340 b0 CLA0/Xleaf_pg/ab0 0.1011f
+C341 CLA1/xb2 CLA1/gb2 0.04522f
+C342 CLA1/cb3 CLA1/x3 0.37912f
+C343 CLA1/g32 CLA1/cb0_c4 0.01154f
+C344 vdd GATE/simd_mode_b 0.29951f
+C345 a4 CLA1/x0 0.05965f
+C346 CLA0/Xsum1/Xs0/a_20_22# CLA0/xb1 0.01338f
+C347 CLA0/cb0_c4 CLA0/xb1 0.01154f
+C348 CLA0/xb3 CLA0/cb3 0.02827f
+C349 CLA0/Xsum2/Xs0/a_20_22# CLA0/xb2 0.01338f
+C350 CLA1/pb0 CLA1/p10 0.10329f
+C351 CLA1/xb2 CLA1/x2 0.24854f
+C352 CLA1/x1 CLA1/cb0_c4 0.0799f
+C353 CLA0/p10 CLA0/Xcarry_out/pb30 0.11921f
+C354 CLA1/g10 CLA1/p10 0.08041f
+C355 CLA1/Xcarry_out/Xc4/a_20_64# c8 0
+C356 CLA0/Xprefix21/Xpp10/a_20_64# CLA0/p21 0
+C357 s5 CLA1/Xsum1/Xs0/a_20_22# 0.16642f
+C358 vdd CLA0/x3 0.26629f
+C359 CLA0/g21 CLA0/Xprefix21/Xgp10/a_6_21# 0.0312f
+C360 CLA0/p10 CLA0/Xprefix_pair/Xpp10/a_20_64# 0
+C361 CLA0/Xleaf_pg_buffered/ab2 CLA0/Xleaf_pg_buffered/Xxor2/a_20_22# 0.15806f
+C362 CLA0/cb0_c4 CLA0/x0 0.01154f
+C363 s0 CLA0/Xsum_output/Xs0/a_20_22# 0.16642f
+C364 CLA1/Xleaf1/ab0 CLA1/Xleaf1/bb0 0.00496f
+C365 CLA1/Xleaf_pg_buffered/Xxor2/a_20_22# vss 0.06137f
+C366 CLA0/c2 CLA0/cb2 0.43367f
+C367 vss a2 0.3652f
+C368 CLA1/g32 CLA1/gb3 0.03834f
+C369 b6 a6 0.52467f
+C370 b0 CLA0/Xleaf_pg/bb0 0.242f
+C371 vss CLA1/c0 0.53714f
+C372 vss s7 0.01759f
+C373 CLA1/c0 CLA1/Xcarry_pair/Xcb2/a_6_64# 0.03788f
+C374 vss s3 0.01759f
+C375 CLA1/c1 CLA1/cb2 0.01177f
+C376 GATE/nand_out GATE/simd_mode_b 0.06983f
+C377 vdd CLA1/cb2 0.26487f
+C378 CLA1/x1 CLA1/cb1 0.30455f
+C379 vdd CLA1/Xleaf_pg/bb0 0.09577f
+C380 CLA1/Xcarry_out/Xpb30/a_20_22# CLA1/p10 0.00126f
+C381 CLA0/x1 CLA0/cb1 0.30455f
+C382 CLA0/gb1 CLA0/gb2 0.2846f
+C383 CLA0/c2 vdd 0.23243f
+C384 CLA0/Xleaf_pg_buffered/ab2 vdd 0.23253f
+C385 CLA1/Xsum_output/Xs0/a_20_22# CLA1/xb0 0.15806f
+C386 vss CLA0/cb3 0.3494f
+C387 CLA1/Xcarry3/Xcb2/a_6_64# CLA1/c1 0.03788f
+C388 b4 vdd 0.15975f
+C389 CLA0/c2 CLA0/c1 0.05965f
+C390 CLA1/Xcarry3/Xcb2/a_6_64# vdd 0.09177f
+C391 CLA1/Xprefix32/Xgp10/a_6_21# CLA1/g32 0.0312f
+C392 CLA1/xb0 CLA1/pb0 0.20737f
+C393 CLA0/gb2 vdd 0.25384f
+C394 CLA0/c2 s2 0.05301f
+C395 CLA0/xb0 vdd 0.45814f
+C396 CLA0/xb0 CLA0/c1 0.05278f
+C397 CLA1/g21 CLA1/c1 0.19023f
+C398 CLA1/cb3 CLA1/c1 0.05572f
+C399 vss CLA0/Xcarry_bit0/Xc1/a_6_21# 0.35405f
+C400 vdd CLA1/cb3 0.14435f
+C401 CLA1/g21 vdd 0.23288f
+C402 vss CLA1/cb0_c4 0.13565f
+C403 CLA1/xb0 CLA1/gb0 0.01154f
+C404 vss CLA1/p32 0.21352f
+C405 vss CLA1/Xcarry_bit0/Xc1/a_6_21# 0.35405f
+C406 vss CLA1/Xcarry_out/pb30 0.10239f
+C407 CLA0/xb3 CLA0/x3 0.4254f
+C408 CLA0/Xcarry3/Xcb2/a_6_64# vdd 0.09177f
+C409 CLA0/Xcarry3/Xcb2/a_6_64# CLA0/c1 0.03788f
+C410 CLA1/g10 CLA1/Xcarry_out/Xgb30/a_6_64# 0.03788f
+C411 CLA0/Xleaf_g_buffered/Xxor3/a_20_22# vdd 0.23027f
+C412 CLA0/cb0 CLA0/pb0 0.05608f
+C413 CLA0/p10 CLA0/Xcarry_pair/Xcb2/a_6_64# 0.03788f
+C414 CLA0/Xcarry_out/Xgb30/a_20_22# CLA0/p32 0.00187f
+C415 CLA1/pb1 CLA1/Xleaf1/bb0 0.05301f
+C416 vss CLA1/pb2 0.3221f
+C417 CLA0/xb2 CLA0/cb0_c4 0.05988f
+C418 vss CLA0/x1 0.14041f
+C419 b7 CLA1/Xleaf_g_buffered/ab3 0.1011f
+C420 CLA0/Xcarry_bit0/Xc1/a_6_21# CLA0/gb0 0.00366f
+C421 CLA1/xb2 CLA1/cb0_c4 0.05988f
+C422 s7 CLA1/Xsum3/Xs0/a_20_22# 0.16642f
+C423 CLA0/x2 CLA0/xb2 0.24854f
+C424 a2 CLA0/Xleaf_pg_buffered/bb2 0.18082f
+C425 CLA1/x1 CLA1/cb2 0.05301f
+C426 s3 CLA0/Xsum3/Xs0/a_20_22# 0.16642f
+C427 CLA0/Xleaf_pg/Xp_c0/a_20_64# CLA0/pb0 0
+C428 vss CLA1/gb3 0.12836f
+C429 CLA0/pb2 CLA0/pb1 0.25186f
+C430 vss CLA1/cb1 0.08595f
+C431 vdd CLA1/Xleaf1/bb0 0.09577f
+C432 vss CLA1/Xsum2/Xs0/a_20_22# 0.06137f
+C433 CLA0/Xleaf1/ab0 CLA0/xb1 0.15806f
+C434 vdd CLA0/Xleaf_g_buffered/bb3 0.09577f
+C435 CLA0/xb0 a0 0.21724f
+C436 CLA0/Xcarry_out/Xc4/a_20_64# c4 0
+C437 b1 CLA0/pb1 0.14836f
+C438 a2 b2 0.52467f
+C439 CLA1/c2 CLA1/x2 0.06502f
+C440 c0 CLA0/xb1 0.05301f
+C441 CLA0/cb3 CLA0/Xsum3/Xs0/a_20_22# 0.01338f
+C442 CLA1/xb2 CLA1/pb2 0.16509f
+C443 CLA0/x1 CLA0/gb0 0.06759f
+C444 vss GATE/simd_mode_b 0.16344f
+C445 CLA0/p10 CLA0/x1 0.01177f
+C446 CLA1/Xcarry_bit0/Xc1/a_20_64# CLA1/c1 0
+C447 CLA1/gb2 CLA1/x2 0.01177f
+C448 CLA0/c2 CLA0/cb1 0.02355f
+C449 CLA0/Xcarry_out/Xc4/a_6_21# c4 0.0312f
+C450 CLA0/xb3 CLA0/gb2 0.02332f
+C451 CLA1/Xleaf_g_buffered/ab3 CLA1/Xleaf_g_buffered/bb3 0.00496f
+C452 CLA0/gb1 CLA0/pb2 0.01177f
+C453 c0 CLA0/x0 0.13265f
+C454 CLA1/xb2 CLA1/Xsum2/Xs0/a_20_22# 0.01338f
+C455 s5 CLA1/c1 0.05301f
+C456 s5 vdd 0.11169f
+C457 CLA1/Xprefix32/Xgp10/a_6_21# vss 0.35405f
+C458 vss CLA0/x3 0.11406f
+C459 CLA1/Xsum_output/Xs0/a_20_22# CLA1/x0 0.18521f
+C460 CLA0/xb0 CLA0/cb1 0.01154f
+C461 CLA0/g10 CLA0/Xcarry_pair/Xcb2/a_6_64# 0.00108f
+C462 b1 CLA0/gb1 0.17222f
+C463 CLA1/x0 CLA1/pb0 0.15856f
+C464 CLA0/pb2 vdd 0.21378f
+C465 CLA1/xb0 CLA1/cb0 0.00496f
+C466 CLA1/cb3 CLA1/c3 0.30165f
+C467 CLA1/Xcarry3/Xcb2/a_20_22# CLA1/p21 0.00187f
+C468 CLA1/Xleaf_pg_buffered/ab2 vdd 0.23253f
+C469 CLA0/cb0 CLA0/cb0_c4 0.04508f
+C470 CLA0/cb2 CLA0/Xcarry_pair/Xcb2/a_20_22# 0
+C471 b1 vdd 0.15975f
+C472 CLA0/Xcarry_out/gb30 CLA0/Xcarry_out/Xc4/a_6_21# 0.00366f
+C473 CLA1/x0 CLA1/gb0 0.01154f
+C474 CLA1/pb1 CLA1/p10 0.08124f
+C475 vdd CLA0/c3 0.15975f
+C476 vss CLA1/cb2 0.27849f
+C477 CLA1/Xprefix21/Xpp10/a_20_64# CLA1/p21 0
+C478 vss CLA1/Xleaf_pg/bb0 0.12404f
+C479 CLA0/pb2 CLA0/p32 0.10329f
+C480 a5 CLA1/Xleaf1/bb0 0.12094f
+C481 CLA0/g10 CLA0/x1 0.01177f
+C482 CLA1/p10 CLA1/c1 0.10139f
+C483 CLA1/p10 vdd 0.18362f
+C484 CLA0/c2 vss 0.06936f
+C485 CLA0/Xsum2/Xs0/a_20_22# CLA0/cb2 0.15806f
+C486 vss CLA0/Xleaf_pg_buffered/ab2 0.06936f
+C487 CLA1/Xleaf_pg_buffered/Xxor2/a_20_22# CLA1/x2 0.16642f
+C488 vss b4 0.38341f
+C489 vss CLA0/gb2 0.22857f
+C490 CLA0/xb0 vss 0.14597f
+C491 CLA1/xb2 CLA1/cb2 0.0165f
+C492 c4 CLA0/cb0_c4 0.10186f
+C493 CLA1/p21 CLA1/cb0_c4 0.05988f
+C494 CLA1/Xleaf_pg_buffered/Xg_c2/a_20_22# a6 0.00187f
+C495 vss CLA1/cb3 0.3494f
+C496 vss CLA1/g21 0.1217f
+C497 CLA0/Xsum3/Xs0/a_20_22# CLA0/x3 0.18521f
+C498 CLA0/pb1 CLA0/pb0 0.25186f
+C499 CLA0/Xsum2/Xs0/a_20_22# vdd 0.23027f
+C500 vss CLA1/Xprefix21/Xgp10/a_6_21# 0.35405f
+C501 CLA1/g10 CLA1/Xcarry_out/gb30 0.05572f
+C502 vdd CLA1/Xleaf_pg_buffered/bb2 0.09577f
+C503 CLA0/xb0 CLA0/gb0 0.01154f
+C504 CLA1/Xleaf_pg/ab0 CLA1/Xleaf_pg/bb0 0.00496f
+C505 CLA1/pb2 CLA1/p21 0.08124f
+C506 CLA0/Xsum2/Xs0/a_20_22# s2 0.16642f
+C507 vdd s6 0.11169f
+C508 CLA0/xb0 CLA0/Xsum_output/Xs0/a_20_22# 0.15806f
+C509 CLA0/pb2 CLA0/xb3 0.36954f
+C510 vss CLA0/Xleaf_g_buffered/Xxor3/a_20_22# 0.06137f
+C511 CLA0/Xcarry_out/gb30 CLA0/cb0_c4 0.05301f
+C512 b4 CLA1/Xleaf_pg/ab0 0.1011f
+C513 CLA1/xb1 b5 0.01133f
+C514 CLA1/Xcarry_out/Xgb30/a_20_22# CLA1/Xcarry_out/gb30 0
+C515 CLA0/gb1 CLA0/g21 0.10186f
+C516 CLA1/x0 CLA1/cb0 0.36659f
+C517 CLA1/xb0 CLA1/c1 0.05278f
+C518 CLA1/cb0_c4 CLA1/x2 0.05988f
+C519 b7 CLA1/Xleaf_g_buffered/Xg_c3/a_20_22# 0.00126f
+C520 CLA1/xb0 vdd 0.45814f
+C521 CLA1/x1 CLA1/p10 0.01177f
+C522 CLA0/xb3 CLA0/c3 0.38565f
+C523 vss CLA1/Xleaf1/bb0 0.12404f
+C524 vss CLA0/Xleaf_g_buffered/bb3 0.12404f
+C525 CLA0/gb2 CLA0/g32 0.10186f
+C526 vdd CLA0/pb0 0.19768f
+C527 vdd CLA0/g21 0.23288f
+C528 CLA1/Xleaf_pg/Xg_c0/a_20_22# b4 0.00126f
+C529 CLA1/pb2 CLA1/gb2 0.35342f
+C530 CLA0/c1 CLA0/g21 0.19023f
+C531 CLA0/c1 CLA0/pb0 0.11856f
+C532 CLA1/cb1 CLA1/c2 0.02355f
+C533 a1 CLA0/x1 0.05965f
+C534 CLA1/Xsum2/Xs0/a_20_22# CLA1/c2 0.18521f
+C535 CLA0/Xleaf_pg_buffered/ab2 CLA0/Xleaf_pg_buffered/bb2 0.00496f
+C536 CLA1/pb2 CLA1/x2 0.1753f
+C537 CLA1/gb3 CLA1/gb2 0.29974f
+C538 b6 vdd 0.15975f
+C539 CLA1/Xcarry_out/Xgb30/a_6_64# vdd 0.09177f
+C540 CLA0/cb0_c4 CLA0/pb1 0.02309f
+C541 CLA1/cb3 CLA1/Xsum3/Xs0/a_20_22# 0.01338f
+C542 vss s5 0.01759f
+C543 vdd b3 0.12838f
+C544 CLA0/x2 CLA0/Xleaf_pg_buffered/Xxor2/a_20_22# 0.16642f
+C545 c0 CLA0/cb0 0.41584f
+C546 CLA0/Xleaf_pg_buffered/ab2 b2 0.1011f
+C547 CLA1/Xsum2/Xs0/a_20_22# CLA1/x2 0.01133f
+C548 CLA0/g10 CLA0/Xcarry_out/Xgb30/a_20_22# 0.00126f
+C549 vss CLA0/pb2 0.3221f
+C550 a5 CLA1/Xleaf1/Xg_c0/a_20_22# 0.00187f
+C551 vss CLA1/Xleaf_pg_buffered/ab2 0.06936f
+C552 CLA0/cb2 CLA0/x2 0.36162f
+C553 b2 CLA0/gb2 0.13099f
+C554 vss b1 0.38341f
+C555 a4 CLA1/pb0 0.1486f
+C556 c8 CLA1/Xcarry_out/gb30 0.03834f
+C557 CLA1/Xprefix32/Xgp10/a_6_21# CLA1/gb2 0.01378f
+C558 CLA1/c0 CLA1/cb0_c4 0.08271f
+C559 CLA0/gb1 CLA0/cb0_c4 0.01177f
+C560 CLA0/Xcarry3/Xcb2/a_20_22# CLA0/cb3 0
+C561 a0 CLA0/pb0 0.1486f
+C562 vss CLA0/c3 0.10758f
+C563 GATE/a_45_24# c4 0
+C564 b1 CLA0/Xleaf1/bb0 0.242f
+C565 CLA0/Xleaf_g_buffered/Xxor3/a_20_22# a3 0.18521f
+C566 CLA0/Xleaf_pg/ab0 vdd 0.23253f
+C567 CLA1/pb0 CLA1/xb1 0.05631f
+C568 a4 CLA1/gb0 0.16504f
+C569 CLA0/Xsum1/Xs0/a_20_22# vdd 0.23027f
+C570 b7 a7 0.48807f
+C571 vdd CLA0/cb0_c4 0.1445f
+C572 CLA0/Xprefix32/Xgp10/a_6_21# CLA0/gb3 0.00366f
+C573 CLA1/g10 CLA1/Xprefix_pair/Xgp10/a_20_64# 0
+C574 vss CLA1/p10 0.22579f
+C575 CLA1/c2 CLA1/cb2 0.43367f
+C576 CLA1/Xcarry_pair/Xcb2/a_6_64# CLA1/p10 0.03788f
+C577 CLA1/Xcarry3/Xcb2/a_6_64# CLA1/p21 0.03788f
+C578 CLA0/x2 vdd 0.22643f
+C579 CLA0/cb0_c4 CLA0/c1 0.02332f
+C580 CLA0/Xsum1/Xs0/a_20_22# CLA0/c1 0.18521f
+C581 CLA1/Xcarry_out/Xgb30/a_6_64# CLA1/g32 0.00108f
+C582 CLA1/gb0 CLA1/xb1 0.01154f
+C583 CLA0/Xleaf_g_buffered/bb3 a3 0.18082f
+C584 CLA0/Xleaf1/Xg_c0/a_20_22# a1 0.00187f
+C585 CLA1/x0 CLA1/c1 0.01154f
+C586 CLA1/x0 vdd 0.26449f
+C587 CLA1/p21 CLA1/cb3 0.05912f
+C588 CLA1/cb1 CLA1/c0 0.05301f
+C589 CLA1/cb2 CLA1/x2 0.36162f
+C590 CLA0/cb0_c4 CLA0/p32 0.07353f
+C591 CLA1/xb2 CLA1/p10 0.01177f
+C592 CLA0/p21 CLA0/pb1 0.10329f
+C593 CLA0/Xsum2/Xs0/a_20_22# vss 0.06137f
+C594 CLA1/p32 CLA1/cb0_c4 0.07353f
+C595 CLA0/p10 CLA0/Xcarry_pair/Xcb2/a_20_22# 0.00187f
+C596 CLA1/Xleaf_g_buffered/bb3 a7 0.18082f
+C597 CLA0/Xleaf_pg/bb0 vdd 0.09577f
+C598 CLA1/Xcarry_out/pb30 CLA1/p32 0.00108f
+C599 vss CLA1/Xleaf_pg_buffered/bb2 0.12404f
+C600 b7 vdd 0.12838f
+C601 a0 CLA0/Xleaf_pg/ab0 0.08271f
+C602 vss s6 0.01759f
+C603 CLA1/Xsum1/Xs0/a_20_22# CLA1/xb1 0.01338f
+C604 CLA0/cb0 CLA0/x0 0.36659f
+C605 CLA1/g21 CLA1/gb2 0.03834f
+C606 CLA1/p32 CLA1/pb2 0.10329f
+C607 s3 CLA0/x3 0.05301f
+C608 CLA0/Xsum3/Xs0/a_20_22# CLA0/c3 0.01133f
+C609 CLA1/Xprefix21/Xgp10/a_6_21# CLA1/gb2 0.00366f
+C610 CLA1/g21 CLA1/x2 0.04508f
+C611 CLA1/cb3 CLA1/x2 0.01177f
+C612 CLA0/xb0 s0 0.01177f
+C613 vss CLA1/xb0 0.14597f
+C614 vss CLA0/Xcarry_out/Xc4/a_6_21# 0.35405f
+C615 CLA0/pb2 b2 0.11506f
+C616 vss CLA0/g21 0.1217f
+C617 CLA0/p21 vdd 0.15153f
+C618 vss CLA0/pb0 0.24563f
+C619 CLA0/cb3 CLA0/x3 0.37912f
+C620 CLA0/p21 CLA0/c1 0.07319f
+C621 CLA0/xb3 CLA0/cb0_c4 0.01177f
+C622 CLA0/Xleaf1/ab0 CLA0/pb1 0.28178f
+C623 vdd CLA1/Xleaf_g_buffered/bb3 0.09577f
+C624 CLA1/Xleaf1/ab0 CLA1/xb1 0.15806f
+C625 CLA0/Xsum1/Xs0/a_20_22# CLA0/cb1 0.15806f
+C626 vdd CLA1/Xcarry_out/gb30 0.11133f
+C627 CLA1/Xcarry_out/Xc4/a_6_21# CLA1/Xcarry_out/gb30 0.00366f
+C628 CLA1/c0 CLA1/cb2 0.05572f
+C629 vss b6 0.38341f
+C630 CLA0/Xleaf_pg_buffered/ab2 a2 0.36115f
+C631 a0 CLA0/Xleaf_pg/bb0 0.12094f
+C632 CLA0/Xleaf_g_buffered/ab3 vdd 0.23253f
+C633 a2 CLA0/gb2 0.01286f
+C634 CLA0/gb0 CLA0/pb0 0.1122f
+C635 CLA0/cb2 c0 0.05572f
+C636 vss b3 0.28912f
+C637 CLA0/p10 CLA0/pb0 0.10329f
+C638 CLA0/p10 CLA0/g21 0.05301f
+C639 CLA1/g10 CLA1/xb3 0.01177f
+C640 CLA1/xb0 CLA1/Xleaf_pg/ab0 0.15806f
+C641 CLA0/gb3 vdd 0.22171f
+C642 CLA1/Xcarry3/Xcb2/a_20_22# CLA1/cb3 0
+C643 CLA0/Xleaf1/ab0 vdd 0.23253f
+C644 CLA0/Xleaf_g_buffered/Xg_c3/a_20_22# a3 0.00187f
+C645 c0 vdd 0.21052f
+C646 vss CLA0/Xleaf_pg/ab0 0.06936f
+C647 CLA1/gb1 b5 0.17222f
+C648 s4 CLA1/xb0 0.01177f
+C649 CLA1/Xprefix32/Xgp10/a_6_21# CLA1/gb3 0.00366f
+C650 c0 CLA0/c1 0.02332f
+C651 CLA1/p10 CLA1/p21 0.01177f
+C652 CLA1/g32 CLA1/Xcarry_out/gb30 0.1375f
+C653 vss CLA0/Xsum1/Xs0/a_20_22# 0.06137f
+C654 vss CLA0/cb0_c4 0.13565f
+C655 vss CLA0/x2 0.18545f
+C656 b1 a1 0.51719f
+C657 CLA0/xb1 CLA0/pb1 0.1881f
+C658 CLA1/Xprefix_pair/Xgp10/a_6_21# CLA1/g10 0.0312f
+C659 vss CLA1/x0 0.10219f
+C660 CLA0/g10 CLA0/g21 0.01177f
+C661 GATE/a_45_24# GATE/nand_out 0
+C662 CLA1/gb0 CLA1/pb0 0.1122f
+C663 CLA1/Xleaf1/ab0 b5 0.1011f
+C664 CLA0/gb0 CLA0/cb0_c4 0.07377f
+C665 CLA1/Xprefix_pair/Xgp10/a_6_21# CLA1/gb0 0.01378f
+C666 CLA0/c2 CLA0/x1 0.01177f
+C667 CLA1/pb1 CLA1/xb1 0.1881f
+C668 CLA1/g10 CLA1/gb0 0.10186f
+C669 CLA1/g21 CLA1/cb0_c4 0.01154f
+C670 CLA0/p10 CLA0/cb0_c4 0.02332f
+C671 CLA1/cb1 CLA1/cb2 0.02355f
+C672 a4 vdd 0.23514f
+C673 CLA1/Xsum2/Xs0/a_20_22# CLA1/cb2 0.15806f
+C674 CLA0/p10 CLA0/x2 0.01177f
+C675 CLA1/g10 CLA1/Xcarry_out/Xgb30/a_20_22# 0.00126f
+C676 CLA1/p10 CLA1/x2 0.01177f
+C677 vss CLA0/Xleaf_pg/bb0 0.12404f
+C678 vss b7 0.28912f
+C679 b3 a3 0.48807f
+C680 CLA1/c1 CLA1/xb1 0.42648f
+C681 vdd CLA1/xb1 0.33796f
+C682 CLA1/g21 CLA1/pb2 0.11856f
+C683 b0 vdd 0.15975f
+C684 a2 CLA0/pb2 0.13782f
+C685 vdd CLA0/xb1 0.33796f
+C686 CLA0/cb0_c4 CLA0/g32 0.01154f
+C687 CLA1/Xleaf_pg_buffered/Xxor2/a_20_22# CLA1/Xleaf_pg_buffered/ab2 0.15806f
+C688 CLA0/xb3 CLA0/gb3 0.04522f
+C689 CLA1/c2 s6 0.05301f
+C690 CLA1/Xprefix21/Xgp10/a_6_21# CLA1/pb2 0.01282f
+C691 CLA0/c1 CLA0/xb1 0.42648f
+C692 CLA1/gb1 CLA1/g10 0.03834f
+C693 CLA1/Xprefix_pair/Xgp10/a_6_21# CLA1/gb1 0.00366f
+C694 vss CLA0/p21 0.12014f
+C695 CLA1/xb3 CLA1/x3 0.4254f
+C696 c0 CLA0/cb1 0.05301f
+C697 vdd CLA0/x0 0.26449f
+C698 CLA1/Xleaf_g_buffered/ab3 a7 0.34862f
+C699 CLA0/x0 CLA0/c1 0.01154f
+C700 CLA1/gb1 CLA1/gb0 0.24006f
+C701 vss CLA1/Xleaf_g_buffered/bb3 0.12404f
+C702 CLA0/g10 CLA0/cb0_c4 0.08474f
+C703 s4 CLA1/x0 0.05301f
+C704 vss CLA1/Xcarry_out/gb30 0.22819f
+C705 CLA0/g10 CLA0/x2 0.01177f
+C706 CLA1/Xsum_output/Xs0/a_20_22# CLA1/cb0 0.01338f
+C707 vss CLA0/Xleaf_g_buffered/ab3 0.06936f
+C708 CLA1/c0 CLA1/p10 0.10806f
+C709 CLA1/pb0 CLA1/cb0 0.05608f
+C710 CLA0/p10 CLA0/p21 0.01177f
+C711 CLA0/Xcarry_out/Xc4/a_6_21# CLA0/Xcarry_out/pb30 0.01282f
+C712 CLA1/pb1 b5 0.14836f
+C713 a0 b0 0.51719f
+C714 CLA0/cb3 CLA0/c3 0.30165f
+C715 vss GATE/a_45_24# 0.01846f
+C716 CLA1/x1 CLA1/xb1 0.32571f
+C717 b6 CLA1/gb2 0.13099f
+C718 a5 CLA1/xb1 0.21724f
+C719 b4 CLA1/Xleaf_pg/bb0 0.242f
+C720 CLA0/Xsum1/Xs0/a_20_22# s1 0.16642f
+C721 CLA1/gb0 CLA1/cb0 0.20276f
+C722 CLA0/xb2 CLA0/pb1 0.01177f
+C723 vdd CLA1/Xleaf_g_buffered/ab3 0.23253f
+C724 CLA0/Xleaf_g_buffered/Xxor3/a_20_22# CLA0/x3 0.16642f
+C725 vss CLA0/gb3 0.12836f
+C726 CLA0/gb1 CLA0/Xprefix21/Xgp10/a_6_21# 0.01378f
+C727 CLA1/c0 CLA1/Xcarry_pair/Xcb2/a_20_22# 0.00126f
+C728 vdd b5 0.15975f
+C729 vss CLA0/Xleaf1/ab0 0.06936f
+C730 CLA0/Xcarry_out/Xpb30/a_20_22# CLA0/p32 0.00187f
+C731 CLA1/Xleaf_pg_buffered/Xxor2/a_20_22# CLA1/Xleaf_pg_buffered/bb2 0.01338f
+C732 vss c0 0.46599f
+C733 a0 CLA0/x0 0.05965f
+C734 CLA0/pb1 CLA0/Xprefix_pair/Xgp10/a_6_21# 0.01282f
+C735 CLA0/cb2 CLA0/xb2 0.0165f
+C736 vdd a6 0.25138f
+C737 CLA0/Xleaf1/ab0 CLA0/Xleaf1/bb0 0.00496f
+C738 s5 CLA1/cb1 0.01177f
+C739 CLA0/cb1 CLA0/xb1 0.05797f
+C740 CLA1/p10 CLA1/cb0_c4 0.02332f
+C741 CLA1/p32 CLA1/p10 0.23829f
+C742 CLA1/Xcarry_out/pb30 CLA1/p10 0.11921f
+C743 CLA0/gb1 CLA0/xb2 0.01177f
+C744 CLA1/Xcarry3/Xcb2/a_6_64# CLA1/g21 0.00108f
+C745 CLA1/g21 CLA1/Xprefix21/Xgp10/a_20_64# 0
+C746 CLA0/g10 CLA0/p21 0.01177f
+C747 CLA0/cb1 CLA0/x0 0.01154f
+C748 c0 CLA0/Xsum_output/Xs0/a_20_22# 0.01133f
+C749 CLA0/p10 c0 0.10806f
+C750 vdd CLA1/xb3 0.3294f
+C751 CLA0/gb1 CLA0/Xprefix_pair/Xgp10/a_6_21# 0.00366f
+C752 CLA0/xb2 vdd 0.14483f
+C753 CLA1/c0 CLA1/xb0 0.38335f
+C754 CLA1/pb0 CLA1/Xleaf_pg/Xp_c0/a_20_64# 0
+C755 CLA0/xb2 CLA0/c1 0.05301f
+C756 CLA1/g21 CLA1/cb3 0.1375f
+C757 vss a4 0.34896f
+C758 CLA1/Xleaf_pg_buffered/Xxor2/a_20_22# b6 0.01133f
+C759 CLA1/Xprefix21/Xgp10/a_6_21# CLA1/g21 0.0312f
+C760 CLA0/gb3 CLA0/g32 0.03834f
+C761 CLA0/Xleaf_g_buffered/ab3 a3 0.34862f
+C762 CLA1/pb1 CLA1/pb0 0.25186f
+C763 CLA0/Xcarry_out/gb30 c4 0.03834f
+C764 CLA1/pb1 CLA1/g10 0.11856f
+C765 CLA1/pb1 CLA1/Xprefix_pair/Xgp10/a_6_21# 0.01282f
+C766 vss CLA1/xb1 0.21723f
+C767 CLA1/Xsum_output/Xs0/a_20_22# vdd 0.23027f
+C768 a5 b5 0.51719f
+C769 vss b0 0.38341f
+C770 CLA0/cb3 CLA0/g21 0.1375f
+C771 c8 CLA1/x3 0.05301f
+C772 CLA1/pb0 CLA1/c1 0.11856f
+C773 vss CLA0/xb1 0.21723f
+C774 CLA1/pb0 vdd 0.19768f
+C775 CLA1/pb1 CLA1/gb0 0.02286f
+C776 CLA0/c3 CLA0/x3 0.1211f
+C777 CLA1/g10 CLA1/c1 0.01154f
+C778 CLA0/gb3 a3 0.05767f
+C779 CLA1/g10 vdd 0.265f
+C780 CLA1/xb0 CLA1/cb0_c4 0.01154f
+C781 CLA0/Xleaf1/bb0 CLA0/xb1 0.01338f
+C782 CLA1/gb0 CLA1/c1 0.03834f
+C783 CLA0/Xcarry_bit0/Xc1/a_6_21# CLA0/pb0 0.01282f
+C784 CLA1/g32 CLA1/xb3 0.11856f
+C785 b7 CLA1/Xleaf_g_buffered/Xxor3/a_20_22# 0.01133f
+C786 CLA1/gb0 vdd 0.25384f
+C787 CLA0/Xleaf1/Xg_c0/a_20_22# b1 0.00126f
+C788 vss CLA0/x0 0.10219f
+C789 CLA0/g10 c0 0.21529f
+C790 b0 CLA0/gb0 0.17222f
+C791 CLA0/gb0 CLA0/xb1 0.01154f
+C792 a4 CLA1/Xleaf_pg/ab0 0.08271f
+C793 CLA0/cb0 vdd 0.17765f
+C794 CLA1/Xleaf_g_buffered/Xg_c3/a_20_22# a7 0.00187f
+C795 CLA1/Xsum2/Xs0/a_20_22# s6 0.16642f
+C796 CLA0/cb0 CLA0/c1 0.10186f
+C797 CLA0/Xleaf_g_buffered/Xxor3/a_20_22# CLA0/Xleaf_g_buffered/bb3 0.01338f
+C798 CLA0/pb2 CLA0/gb2 0.35342f
+C799 CLA1/pb1 CLA1/gb1 0.08041f
+C800 a4 CLA1/Xleaf_pg/Xg_c0/a_20_22# 0.00187f
+C801 CLA1/Xcarry_out/Xgb30/a_6_64# CLA1/p32 0.03788f
+C802 CLA0/gb0 CLA0/x0 0.01154f
+C803 CLA1/xb3 CLA1/c3 0.38565f
+C804 CLA0/c2 CLA0/c3 0.04508f
+C805 CLA1/p10 CLA1/cb2 0.05912f
+C806 CLA0/Xsum_output/Xs0/a_20_22# CLA0/x0 0.18521f
+C807 CLA1/cb1 CLA1/xb0 0.01154f
+C808 CLA1/Xsum1/Xs0/a_20_22# CLA1/c1 0.18521f
+C809 vdd CLA1/Xsum1/Xs0/a_20_22# 0.23027f
+C810 CLA1/g10 CLA1/g32 0.2265f
+C811 b6 CLA1/pb2 0.11506f
+C812 CLA1/Xleaf_g_buffered/Xxor3/a_20_22# CLA1/Xleaf_g_buffered/bb3 0.01338f
+C813 CLA1/c0 CLA1/x0 0.13265f
+C814 CLA1/gb1 vdd 0.25384f
+C815 simd_mode c4 0.00989f
+C816 vss CLA1/Xleaf_g_buffered/ab3 0.06936f
+C817 CLA0/x2 CLA0/cb3 0.01177f
+C818 vss b5 0.38341f
+C819 CLA1/cb2 CLA1/Xcarry_pair/Xcb2/a_20_22# 0
+C820 c4 vdd 0.40762f
+C821 CLA1/x1 CLA1/g10 0.01177f
+C822 CLA0/p10 CLA0/Xcarry_out/Xpb30/a_20_22# 0.00126f
+C823 CLA1/Xleaf1/ab0 CLA1/pb1 0.28178f
+C824 vss a6 0.3652f
+C825 vss CLA0/Xprefix21/Xgp10/a_6_21# 0.35405f
+C826 CLA1/x1 CLA1/gb0 0.06759f
+C827 c8 vdd 0.21727f
+C828 CLA1/g21 CLA1/p10 0.05301f
+C829 CLA1/Xcarry_out/Xc4/a_6_21# c8 0.0312f
+C830 CLA1/Xleaf1/ab0 vdd 0.23253f
+C831 CLA0/Xsum2/Xs0/a_20_22# CLA0/c2 0.18521f
+C832 CLA1/cb0 CLA1/c1 0.10186f
+C833 CLA1/cb2 s6 0.01177f
+C834 CLA1/Xprefix_pair/Xpp10/a_20_64# CLA1/p10 0
+C835 CLA1/cb0 vdd 0.17765f
+C836 b0 CLA0/Xleaf_pg/Xg_c0/a_20_22# 0.00126f
+C837 a1 CLA0/Xleaf1/ab0 0.08271f
+C838 CLA1/x0 CLA1/cb0_c4 0.01154f
+C839 CLA0/Xcarry_out/gb30 vdd 0.11133f
+C840 vdd CLA1/x3 0.26629f
+C841 vss CLA1/xb3 0.29662f
+C842 vss CLA0/xb2 0.17344f
+C843 CLA0/x1 CLA0/cb0_c4 0.0799f
+C844 CLA0/Xsum1/Xs0/a_20_22# CLA0/x1 0.01133f
+C845 CLA1/xb0 CLA1/Xleaf_pg/bb0 0.01338f
+C846 vss CLA0/Xprefix_pair/Xgp10/a_6_21# 0.35405f
+C847 CLA1/x1 CLA1/Xsum1/Xs0/a_20_22# 0.01133f
+C848 c4 GATE/nand_out 0.03381f
+C849 CLA1/x1 CLA1/gb1 0.08857f
+C850 a5 CLA1/gb1 0.16504f
+C851 CLA1/xb0 b4 0.01133f
+C852 CLA0/Xcarry_out/gb30 CLA0/p32 0.05912f
+C853 vss CLA1/Xsum_output/Xs0/a_20_22# 0.06137f
+C854 CLA0/cb3 CLA0/p21 0.05912f
+C855 CLA0/gb1 CLA0/pb1 0.08041f
+C856 CLA0/Xcarry3/Xcb2/a_20_22# CLA0/p21 0.00187f
+C857 CLA0/p10 CLA0/xb2 0.01177f
+C858 vss CLA1/pb0 0.24563f
+C859 CLA1/cb1 CLA1/x0 0.01154f
+C860 CLA1/c2 CLA1/xb1 0.06759f
+C861 CLA0/gb2 CLA0/g21 0.03834f
+C862 CLA0/gb0 CLA0/Xprefix_pair/Xgp10/a_6_21# 0.01378f
+C863 CLA1/Xprefix_pair/Xgp10/a_6_21# vss 0.35405f
+C864 vss CLA1/g10 0.22893f
+C865 CLA0/Xleaf1/Xp_c0/a_20_64# CLA0/pb1 0
+C866 CLA0/xb0 CLA0/pb0 0.20737f
+C867 CLA1/g10 CLA1/Xcarry_pair/Xcb2/a_6_64# 0.00108f
+C868 vdd a7 0.21756f
+C869 vdd CLA0/pb1 0.23002f
+C870 CLA0/Xleaf_pg_buffered/Xxor2/a_20_22# vdd 0.23027f
+C871 CLA0/xb3 CLA0/Xprefix32/Xgp10/a_6_21# 0.01282f
+C872 a5 CLA1/Xleaf1/ab0 0.08271f
+C873 vss CLA1/gb0 0.2295f
+C874 s7 0 2.89101f
+C875 CLA1/c3 0 5.75737f
+C876 CLA1/x3 0 18.41528f
+C877 CLA1/Xsum3/Xs0/a_20_22# 0 1.21508f
+C878 s6 0 3.09747f
+C879 CLA1/xb2 0 13.70145f
+C880 CLA1/x2 0 16.80856f
+C881 CLA1/c2 0 7.14933f
+C882 CLA1/Xsum2/Xs0/a_20_22# 0 1.21508f
+C883 CLA1/Xleaf1/bb0 0 2.47547f
+C884 b5 0 7.89675f
+C885 a5 0 8.00526f
+C886 CLA1/Xleaf1/ab0 0 3.3208f
+C887 s5 0 3.09747f
+C888 CLA1/xb1 0 15.24782f
+C889 CLA1/x1 0 12.41025f
+C890 CLA1/c1 0 14.52433f
+C891 CLA1/cb1 0 11.44318f
+C892 CLA1/Xsum1/Xs0/a_20_22# 0 1.21508f
+C893 s4 0 3.10074f
+C894 CLA1/cb0 0 18.63058f
+C895 CLA1/c0 0 31.27416f
+C896 CLA1/x0 0 14.72231f
+C897 CLA1/xb0 0 15.22091f
+C898 vss 0 0.18619p
+C899 CLA1/Xsum_output/Xs0/a_20_22# 0 1.21508f
+C900 CLA1/gb1 0 9.60423f
+C901 CLA1/Xprefix_pair/Xgp10/a_6_21# 0 0.08153f
+C902 CLA1/pb1 0 10.61153f
+C903 CLA1/Xleaf_pg/bb0 0 2.47547f
+C904 b4 0 7.91962f
+C905 a4 0 8.02813f
+C906 CLA1/Xleaf_pg/ab0 0 3.3208f
+C907 CLA1/cb2 0 10.23698f
+C908 CLA1/g10 0 7.01675f
+C909 CLA1/p10 0 7.71598f
+C910 CLA1/Xcarry_pair/Xcb2/a_6_64# 0 0.11682f
+C911 CLA1/Xleaf_g_buffered/bb3 0 2.48515f
+C912 b7 0 6.43372f
+C913 a7 0 7.99729f
+C914 CLA1/Xleaf_g_buffered/ab3 0 3.20546f
+C915 CLA1/Xleaf_g_buffered/Xxor3/a_20_22# 0 1.21508f
+C916 CLA1/cb3 0 8.35021f
+C917 CLA1/g21 0 5.07808f
+C918 CLA1/p21 0 5.4649f
+C919 CLA1/Xcarry3/Xcb2/a_6_64# 0 0.11682f
+C920 CLA1/gb2 0 9.92557f
+C921 CLA1/Xprefix21/Xgp10/a_6_21# 0 0.08153f
+C922 CLA1/pb2 0 11.41882f
+C923 CLA1/gb3 0 6.92021f
+C924 CLA1/Xprefix32/Xgp10/a_6_21# 0 0.08153f
+C925 CLA1/xb3 0 20.73398f
+C926 CLA1/gb0 0 8.74134f
+C927 CLA1/pb0 0 8.53862f
+C928 CLA1/Xcarry_bit0/Xc1/a_6_21# 0 0.08153f
+C929 c8 0 8.78594f
+C930 CLA1/Xcarry_out/gb30 0 2.45697f
+C931 CLA1/cb0_c4 0 15.2006f
+C932 CLA1/Xcarry_out/pb30 0 2.08132f
+C933 CLA1/Xcarry_out/Xc4/a_6_21# 0 0.08153f
+C934 CLA1/p32 0 5.57182f
+C935 CLA1/g32 0 4.44565f
+C936 CLA1/Xcarry_out/Xgb30/a_6_64# 0 0.11682f
+C937 CLA1/Xleaf_pg_buffered/bb2 0 2.62335f
+C938 b6 0 7.88194f
+C939 a6 0 8.15444f
+C940 CLA1/Xleaf_pg_buffered/ab2 0 3.28164f
+C941 CLA1/Xleaf_pg_buffered/Xxor2/a_20_22# 0 1.21508f
+C942 s3 0 2.89101f
+C943 CLA0/c3 0 5.75737f
+C944 CLA0/x3 0 18.41528f
+C945 CLA0/Xsum3/Xs0/a_20_22# 0 1.21508f
+C946 s2 0 3.09747f
+C947 CLA0/xb2 0 13.70145f
+C948 CLA0/x2 0 16.80856f
+C949 CLA0/c2 0 7.14933f
+C950 CLA0/Xsum2/Xs0/a_20_22# 0 1.21508f
+C951 CLA0/Xleaf1/bb0 0 2.47547f
+C952 b1 0 7.89675f
+C953 a1 0 8.00526f
+C954 CLA0/Xleaf1/ab0 0 3.3208f
+C955 s1 0 3.09747f
+C956 CLA0/xb1 0 15.24782f
+C957 CLA0/x1 0 12.41025f
+C958 CLA0/c1 0 14.52433f
+C959 CLA0/cb1 0 11.44318f
+C960 CLA0/Xsum1/Xs0/a_20_22# 0 1.21508f
+C961 s0 0 3.10074f
+C962 CLA0/cb0 0 18.63058f
+C963 c0 0 27.87581f
+C964 CLA0/x0 0 14.72231f
+C965 CLA0/xb0 0 15.22091f
+C966 vdd 0 0.49556p
+C967 CLA0/Xsum_output/Xs0/a_20_22# 0 1.21508f
+C968 CLA0/gb1 0 9.60423f
+C969 CLA0/Xprefix_pair/Xgp10/a_6_21# 0 0.08153f
+C970 CLA0/pb1 0 10.61153f
+C971 CLA0/Xleaf_pg/bb0 0 2.47547f
+C972 b0 0 7.91962f
+C973 a0 0 8.02813f
+C974 CLA0/Xleaf_pg/ab0 0 3.3208f
+C975 CLA0/cb2 0 10.23698f
+C976 CLA0/g10 0 7.01675f
+C977 CLA0/p10 0 7.71598f
+C978 CLA0/Xcarry_pair/Xcb2/a_6_64# 0 0.11682f
+C979 CLA0/Xleaf_g_buffered/bb3 0 2.48515f
+C980 b3 0 6.43372f
+C981 a3 0 7.99729f
+C982 CLA0/Xleaf_g_buffered/ab3 0 3.20546f
+C983 CLA0/Xleaf_g_buffered/Xxor3/a_20_22# 0 1.21508f
+C984 CLA0/cb3 0 8.35021f
+C985 CLA0/g21 0 5.07808f
+C986 CLA0/p21 0 5.4649f
+C987 CLA0/Xcarry3/Xcb2/a_6_64# 0 0.11682f
+C988 CLA0/gb2 0 9.92557f
+C989 CLA0/Xprefix21/Xgp10/a_6_21# 0 0.08153f
+C990 CLA0/pb2 0 11.41882f
+C991 CLA0/gb3 0 6.92021f
+C992 CLA0/Xprefix32/Xgp10/a_6_21# 0 0.08153f
+C993 CLA0/xb3 0 20.73398f
+C994 CLA0/gb0 0 8.74134f
+C995 CLA0/pb0 0 8.53862f
+C996 CLA0/Xcarry_bit0/Xc1/a_6_21# 0 0.08153f
+C997 c4 0 13.34651f
+C998 CLA0/Xcarry_out/gb30 0 2.45697f
+C999 CLA0/cb0_c4 0 15.2006f
+C1000 CLA0/Xcarry_out/pb30 0 2.08132f
+C1001 CLA0/Xcarry_out/Xc4/a_6_21# 0 0.08153f
+C1002 CLA0/p32 0 5.57182f
+C1003 CLA0/g32 0 4.44565f
+C1004 CLA0/Xcarry_out/Xgb30/a_6_64# 0 0.11682f
+C1005 CLA0/Xleaf_pg_buffered/bb2 0 2.62335f
+C1006 b2 0 7.88194f
+C1007 a2 0 8.15444f
+C1008 CLA0/Xleaf_pg_buffered/ab2 0 3.28164f
+C1009 CLA0/Xleaf_pg_buffered/Xxor2/a_20_22# 0 1.21508f
+C1010 simd_mode 0 2.23274f
+C1011 GATE/simd_mode_b 0 0.69657f
+C1012 GATE/nand_out 0 1.4855f
+
+.ends simd_cla8

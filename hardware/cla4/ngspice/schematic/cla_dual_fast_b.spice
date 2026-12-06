@@ -1,0 +1,49 @@
+.subckt cla_dual_fast_b a0 a1 a2 a3 b0 b1 b2 b3 c0 s0 s1 s2 s3 c4 vdd vss
+Xia_buf0 a0 ab0 vdd vss inv
+Xib_buf0 b0 bb0 vdd vss inv
+Xia_buf1 a1 ab1 vdd vss inv
+Xib_buf1 b1 bb1 vdd vss inv
+Xia_buf2 a2 ab2 vdd vss inv
+Xib_buf2 b2 bb2 vdd vss inv
+Xia_buf3 a3 ab3 vdd vss inv
+Xib_buf3 b3 bb3 vdd vss inv
+Xcin c0 cb0 vdd vss inv
+Xcin_c4 c0 cb0_c4 vdd vss inv
+
+Xp_c0 a0 b0 pb0 vdd vss nor2
+Xg_c0 a0 b0 gb0 vdd vss nand2
+Xxor0 a0 ab0 b0 bb0 x0 xb0 vdd vss xor_leaf_unbuffered
+
+Xp_c1 a1 b1 pb1 vdd vss nor2
+Xg_c1 a1 b1 gb1 vdd vss nand2
+Xxor1 a1 ab1 b1 bb1 x1 xb1 vdd vss xor_leaf_unbuffered
+
+Xp_c2 a2 b2 pb2 vdd vss nor2
+Xg_c2 a2 b2 gb2 vdd vss nand2
+Xxor2 a2 ab2 b2 bb2 x2 xb2 vdd vss xor_leaf
+
+Xg_c3 a3 b3 gb3 vdd vss nand2
+Xxor3 a3 ab3 b3 bb3 x3 xb3 vdd vss xor_leaf
+
+Xc1 pb0 cb0 gb0 c1 vdd vss oai21
+Xinv_cb1 c1 cb1 vdd vss inv
+Xpp10 pb1 pb0 p10 vdd vss nor2
+Xgp10 pb1 gb0 gb1 g10 vdd vss oai21
+Xpp21 pb2 pb1 p21 vdd vss nor2
+Xgp21 pb2 gb1 gb2 g21 vdd vss oai21
+Xpp32 xb3 pb2 p32 vdd vss nor2
+Xgp32 xb3 gb2 gb3 g32 vdd vss oai21
+
+Xcb2 p10 c0 g10 cb2 vdd vss aoi21
+Xinv_c2 cb2 c2 vdd vss inv
+Xcb3 p21 c1 g21 cb3 vdd vss aoi21
+Xinv_c3 cb3 c3 vdd vss inv
+Xpb30 p32 p10 pb30 vdd vss nand2
+Xgb30 p32 g10 g32 gb30 vdd vss aoi21
+Xc4 pb30 cb0_c4 gb30 c4 vdd vss oai21
+
+Xs0 c0 cb0 x0 xb0 s0 vdd vss sum_tg_b
+Xs1 x1 xb1 c1 cb1 s1 vdd vss sum_tg_b
+Xs2 x2 xb2 c2 cb2 s2 vdd vss sum_tg_b
+Xs3 c3 cb3 x3 xb3 s3 vdd vss sum_tg_b
+.ends cla_dual_fast_b

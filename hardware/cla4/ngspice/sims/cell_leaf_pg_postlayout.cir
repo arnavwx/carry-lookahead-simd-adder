@@ -1,0 +1,24 @@
+CLA4: cell leaf pg postlayout
+.include "../../../models/TSMC_180nm.txt"
+.include "../extracted/leaf_pg.spice"
+
+
+Vdd vdd 0 1.8
+
+Va a 0 PWL(0p 0 1490p 0 1510p 1.8 2990p 1.8 3010p 0 4490p 0 4510p 1.8)
+Vb b 0 PWL(0p 0 2990p 0 3010p 1.8)
+
+Xdut a b pb gb x xb vdd 0 leaf_pg
+
+
+.tran 5p 6000p 0 5p
+
+.save v(a) v(b) v(pb) v(gb) v(x) v(xb)
+
+.control
+run
+set curplottitle="CLA4: cell leaf pg postlayout"
+plot v(a) v(b) v(pb) v(gb) v(x) v(xb)
+.endc
+
+.end

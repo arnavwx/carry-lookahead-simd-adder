@@ -1,0 +1,25 @@
+CLA4: cell aoi21 prelayout
+.include "../../../models/TSMC_180nm.txt"
+.include "../schematic/primitives.spice"
+
+
+Vdd vdd 0 1.8
+
+Va a 0 PWL(0p 0 1490p 0 1510p 1.8 2990p 1.8 3010p 0 4490p 0 4510p 1.8 5990p 1.8 6010p 0 7490p 0 7510p 1.8 8990p 1.8 9010p 0 10490p 0 10510p 1.8)
+Vb b 0 PWL(0p 0 2990p 0 3010p 1.8 5990p 1.8 6010p 0 8990p 0 9010p 1.8)
+Vc c 0 PWL(0p 0 5990p 0 6010p 1.8)
+
+Xdut a b c y vdd 0 aoi21
+
+
+.tran 5p 12000p 0 5p
+
+.save v(a) v(b) v(c) v(y)
+
+.control
+run
+set curplottitle="CLA4: cell aoi21 prelayout"
+plot v(a) v(b) v(c) v(y)
+.endc
+
+.end

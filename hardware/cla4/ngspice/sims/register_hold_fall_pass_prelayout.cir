@@ -1,0 +1,25 @@
+CLA4: register hold fall pass prelayout
+.include "../../../models/TSMC_180nm.txt"
+.include "../schematic/primitives.spice"
+
+
+Vdd vdd 0 1.8
+
+Vclk clk 0 PULSE(0 1.8 1090p 20p 20p 980p 2000p)
+Vd0 d0 0 PWL(0p 1.8 4490p 1.8 4510p 0 5165p 0 5185p 1.8)
+
+Xff0 d0 clk q0 vdd 0 tspc_dff
+Xload0 q0 load0 vdd 0 inv_load
+
+
+.tran 2p 7060p 0 2p
+
+.save v(clk) v(d0) v(q0)
+
+.control
+run
+set curplottitle="CLA4: register hold fall pass prelayout"
+plot v(clk) v(d0) v(q0)
+.endc
+
+.end

@@ -1,0 +1,52 @@
+.subckt sum_output x xb c cb s vdd vss
+
+M1000 s Xs0/a_20_22# vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.486p ps=3.24u
+M1001 x c Xs0/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.3402p ps=2.16u
+M1002 Xs0/a_20_22# cb x vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1003 s Xs0/a_20_22# vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.7776p ps=3.6u
+M1004 xb c Xs0/a_20_22# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+M1005 Xs0/a_20_22# cb xb vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.486p ps=3.24u
+
+
+C0 vss vdd 0.47161f
+C1 c vdd 0.13664f
+C2 s vdd 0.09511f
+C3 x Xs0/a_20_22# 0.01133f
+C4 xb vdd 0.01621f
+C5 x vss 0.08973f
+C6 x c 0.06502f
+C7 Xs0/a_20_22# cb 0.15806f
+C8 vss cb 0.05151f
+C9 c cb 0.28337f
+C10 s cb 0.01177f
+C11 xb x 0.15929f
+C12 xb cb 0.00496f
+C13 Xs0/a_20_22# vss 0.06137f
+C14 c Xs0/a_20_22# 0.18521f
+C15 Xs0/a_20_22# s 0.16642f
+C16 c vss 0.05151f
+C17 vss s 0.01759f
+C18 c s 0.05301f
+C19 xb Xs0/a_20_22# 0.01338f
+C20 xb vss 0.12242f
+C21 xb c 0.27822f
+C22 x vdd 0.06396f
+C23 cb vdd 0.13674f
+C24 x cb 0.27091f
+C25 Xs0/a_20_22# vdd 0.23027f
+C26 s 0 2.19376f
+C27 xb 0 2.26652f
+C28 x 0 2.38694f
+C29 c 0 3.55378f
+C30 cb 0 3.28531f
+C31 vss 0 3.70975f
+C32 vdd 0 9.78228f
+C33 Xs0/a_20_22# 0 1.21508f
+
+.ends sum_output

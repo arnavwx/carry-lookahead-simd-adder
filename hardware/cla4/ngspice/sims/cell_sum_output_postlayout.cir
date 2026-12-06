@@ -1,0 +1,26 @@
+CLA4: cell sum output postlayout
+.include "../../../models/TSMC_180nm.txt"
+.include "../extracted/sum_output.spice"
+
+
+Vdd vdd 0 1.8
+
+Vx x 0 PWL(0p 0 1490p 0 1510p 1.8 2990p 1.8 3010p 0 4490p 0 4510p 1.8)
+Vbar_x bar_x 0 PWL(0p 1.8 1490p 1.8 1510p 0 2990p 0 3010p 1.8 4490p 1.8 4510p 0)
+Vc c 0 PWL(0p 0 2990p 0 3010p 1.8)
+Vbar_c bar_c 0 PWL(0p 1.8 2990p 1.8 3010p 0)
+
+Xdut x bar_x c bar_c s vdd 0 sum_output
+
+
+.tran 5p 6000p 0 5p
+
+.save v(x) v(bar_x) v(c) v(bar_c) v(s)
+
+.control
+run
+set curplottitle="CLA4: cell sum output postlayout"
+plot v(x) v(bar_x) v(c) v(bar_c) v(s)
+.endc
+
+.end

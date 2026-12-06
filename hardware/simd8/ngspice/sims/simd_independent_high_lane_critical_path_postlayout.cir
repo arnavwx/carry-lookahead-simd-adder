@@ -1,0 +1,51 @@
+SIMD8: simd independent high lane critical path postlayout
+.include "../../../models/TSMC_180nm.txt"
+.include "../extracted/simd_cla8.spice"
+.include "../extracted/inv_load.spice"
+
+Vdd vdd 0 1.8
+Vss vss 0 0
+
+Va0 a0 0 0.0
+Va1 a1 0 0.0
+Va2 a2 0 0.0
+Va3 a3 0 0.0
+Va4 a4 0 1.8
+Va5 a5 0 0.0
+Va6 a6 0 0.0
+Va7 a7 0 0.0
+Vb0 b0 0 0.0
+Vb1 b1 0 0.0
+Vb2 b2 0 0.0
+Vb3 b3 0 0.0
+Vb4 b4 0 1.8
+Vb5 b5 0 1.8
+Vb6 b6 0 1.8
+Vb7 b7 0 PWL(
++ 0p 0.0 5000p 0.0 5050p 1.8 10000p 1.8 10050p 0.0 )
+Vc0 c0 0 0.0
+Vsimd_mode simd_mode 0 1.8
+
+Xdut a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 c0 simd_mode s0 s1 s2 s3 s4 s5 s6 s7 c4 c8 vdd vss simd_cla8
+Xload0 s0 load0 vdd vss inv_load
+Xload1 s1 load1 vdd vss inv_load
+Xload2 s2 load2 vdd vss inv_load
+Xload3 s3 load3 vdd vss inv_load
+Xload4 s4 load4 vdd vss inv_load
+Xload5 s5 load5 vdd vss inv_load
+Xload6 s6 load6 vdd vss inv_load
+Xload7 s7 load7 vdd vss inv_load
+Xload8 c8 load8 vdd vss inv_load
+
+
+.tran 1p 15000p 0 1p
+
+.save v(b7) v(c8)
+
+.control
+run
+set curplottitle="SIMD8: simd independent high lane critical path postlayout"
+plot v(b7) v(c8)
+.endc
+
+.end

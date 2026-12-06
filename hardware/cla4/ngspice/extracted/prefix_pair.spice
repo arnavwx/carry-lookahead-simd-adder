@@ -1,0 +1,62 @@
+.subckt prefix_pair p_hi p_lo g_hi g_lo p g vdd vss
+
+M1000 vss p_lo p vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.3402p ps=2.16u
+M1001 Xpp10/a_20_64# p_hi vdd vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1002 p p_lo Xpp10/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+M1003 p p_hi vss vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.486p ps=3.24u
+M1004 Xgp10/a_6_21# g_lo g vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.3402p ps=2.16u
+M1005 Xgp10/a_20_64# p_hi g vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1006 vss g_hi Xgp10/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.3402p ps=2.16u
+M1007 vdd g_lo Xgp10/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.5832p ps=2.34u
+M1008 g p_hi Xgp10/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.486p ps=3.24u
+M1009 g g_hi vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+
+
+C0 Xgp10/a_20_64# g 0
+C1 Xgp10/a_6_21# vss 0.35405f
+C2 g_hi vdd 0.03213f
+C3 g vdd 0.20011f
+C4 p_lo p 0.10329f
+C5 vdd p 0.11914f
+C6 Xgp10/a_6_21# g_hi 0.00366f
+C7 Xgp10/a_6_21# g 0.0312f
+C8 vss p_hi 0.19382f
+C9 g p_hi 0.11856f
+C10 Xpp10/a_20_64# p 0
+C11 p_hi p 0.08124f
+C12 g_lo vdd 0.03213f
+C13 g_hi vss 0.1105f
+C14 g vss 0.01606f
+C15 g_lo Xgp10/a_6_21# 0.01378f
+C16 vss p 0.01747f
+C17 p_lo vdd 0.03136f
+C18 g_hi g 0.03834f
+C19 p_lo p_hi 0.21822f
+C20 g_lo vss 0.09995f
+C21 p_hi vdd 0.0637f
+C22 Xgp10/a_6_21# p_hi 0.01282f
+C23 g_lo g_hi 0.19389f
+C24 g_lo g 0.10186f
+C25 vss p_lo 0.11026f
+C26 vss vdd 0.47161f
+C27 g 0 2.71038f
+C28 g_hi 0 2.17954f
+C29 g_lo 0 2.35355f
+C30 Xgp10/a_6_21# 0 0.08153f
+C31 p 0 2.63754f
+C32 p_lo 0 2.27582f
+C33 p_hi 0 3.68178f
+C34 vss 0 3.85557f
+C35 vdd 0 11.67911f
+
+.ends prefix_pair

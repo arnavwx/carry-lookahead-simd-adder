@@ -1,0 +1,19 @@
+.subckt inv_load a y vdd vss
+
+M1000 y a vss vss nfet w=0.9u l=0.18u
++  ad=0.972p pd=3.96u as=0.972p ps=3.96u
+M1001 y a vdd vdd pfet w=1.8u l=0.18u
++  ad=1.944p pd=5.76u as=1.944p ps=5.76u
+
+
+C0 y vdd 0.01336f
+C1 vss a 0.03653f
+C2 a vdd 0.02048f
+C3 a y 0.07669f
+C4 vss y 0.01356f
+C5 y 0 0.2587f
+C6 a 0 0.39159f
+C7 vss 0 0.12067f
+C8 vdd 0 2.28687f
+
+.ends inv_load

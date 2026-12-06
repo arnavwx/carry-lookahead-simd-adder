@@ -1,0 +1,92 @@
+.subckt leaf_pg a b pb gb x xb vdd vss
+
+M1000 x xb vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.486p ps=3.24u
+M1001 b a xb vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.3402p ps=2.16u
+M1002 xb ab0 b vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1003 x xb vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.7776p ps=3.6u
+M1004 bb0 a xb vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+M1005 xb ab0 bb0 vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.486p ps=3.24u
+M1006 bb0 b vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.7776p ps=3.6u
+M1007 bb0 b vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.486p ps=3.24u
+M1008 gb b Xg_c0/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.2916p ps=1.98u
+M1009 gb a vdd vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1010 vdd b gb vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+M1011 Xg_c0/a_20_22# a vss vss nfet w=0.36u l=0.18u
++  ad=0.2916p pd=1.98u as=0.486p ps=3.24u
+M1012 vss b pb vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.3402p ps=2.16u
+M1013 Xp_c0/a_20_64# a vdd vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1014 pb b Xp_c0/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+M1015 pb a vss vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.486p ps=3.24u
+M1016 ab0 a vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=4.6656p ps=21.6u
+M1017 ab0 a vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=2.916p ps=19.44u
+
+
+C0 b Xg_c0/a_20_22# 0.00126f
+C1 x a 0.05965f
+C2 vdd pb 0.13468f
+C3 b gb 0.17222f
+C4 vdd a 0.23514f
+C5 x xb 0.16642f
+C6 vdd bb0 0.09577f
+C7 pb ab0 0.28178f
+C8 vss gb 0.01759f
+C9 vdd xb 0.28831f
+C10 ab0 a 0.08271f
+C11 ab0 bb0 0.00496f
+C12 x vss 0.01759f
+C13 vdd b 0.15975f
+C14 ab0 xb 0.15806f
+C15 pb a 0.1486f
+C16 pb bb0 0.05301f
+C17 vdd vss 0.48831f
+C18 b ab0 0.1011f
+C19 a bb0 0.12094f
+C20 pb xb 0.08833f
+C21 ab0 vss 0.06936f
+C22 vdd gb 0.18932f
+C23 pb b 0.14836f
+C24 a xb 0.21724f
+C25 bb0 xb 0.01338f
+C26 b a 0.44937f
+C27 b bb0 0.242f
+C28 vdd x 0.09476f
+C29 pb vss 0.03371f
+C30 vss a 0.33238f
+C31 vss bb0 0.12404f
+C32 b xb 0.01133f
+C33 a Xg_c0/a_20_22# 0.00187f
+C34 vss xb 0.06137f
+C35 vdd ab0 0.23253f
+C36 a gb 0.16504f
+C37 pb x 0.10508f
+C38 pb Xp_c0/a_20_64# 0
+C39 b vss 0.36683f
+C40 pb 0 3.06562f
+C41 gb 0 3.23283f
+C42 x 0 1.38917f
+C43 bb0 0 2.47547f
+C44 b 0 6.75695f
+C45 xb 0 2.05881f
+C46 a 0 6.98309f
+C47 ab0 0 3.3208f
+C48 vss 0 4.9432f
+C49 vdd 0 21.67512f
+
+.ends leaf_pg

@@ -1,0 +1,66 @@
+.subckt carry_input cin cb cb_out vdd vss
+xcin cin cb vdd vss inv
+xcin_c4 cin cb_out vdd vss inv
+.ends carry_input
+
+
+.subckt leaf_pg a b pb gb x xb vdd vss
+xia_buf0 a ab0 vdd vss inv
+xib_buf0 b bb0 vdd vss inv
+xp_c0 a b pb vdd vss nor2
+xg_c0 a b gb vdd vss nand2
+xxor0 a ab0 b bb0 x xb vdd vss xor_leaf_unbuffered
+.ends leaf_pg
+
+
+.subckt leaf_pg_buffered a b pb gb x xb vdd vss
+xia_buf2 a ab2 vdd vss inv
+xib_buf2 b bb2 vdd vss inv
+xp_c2 a b pb vdd vss nor2
+xg_c2 a b gb vdd vss nand2
+xxor2 a ab2 b bb2 x xb vdd vss xor_leaf
+.ends leaf_pg_buffered
+
+
+.subckt leaf_g_buffered a b gb x xb vdd vss
+xia_buf3 a ab3 vdd vss inv
+xib_buf3 b bb3 vdd vss inv
+xg_c3 a b gb vdd vss nand2
+xxor3 a ab3 b bb3 x xb vdd vss xor_leaf
+.ends leaf_g_buffered
+
+
+.subckt prefix_pair p_hi p_lo g_hi g_lo p g vdd vss
+xpp10 p_hi p_lo p vdd vss nor2
+xgp10 p_hi g_lo g_hi g vdd vss oai21
+.ends prefix_pair
+
+
+.subckt carry_bit0 pb cb_in gb c cb vdd vss
+xc1 pb cb_in gb c vdd vss oai21
+xinv_cb1 c cb vdd vss inv
+.ends carry_bit0
+
+
+.subckt carry_pair p cin g c cb vdd vss
+xcb2 p cin g cb vdd vss aoi21
+xinv_c2 cb c vdd vss inv
+.ends carry_pair
+
+
+.subckt carry_out p_hi p_lo g_hi g_lo cb_in cout vdd vss
+xpb30 p_hi p_lo pb30 vdd vss nand2
+xgb30 p_hi g_lo g_hi gb30 vdd vss aoi21
+xc4 pb30 cb_in gb30 cout vdd vss oai21
+.ends carry_out
+
+
+.subckt sum_output x xb c cb s vdd vss
+xs0 x xb c cb s vdd vss sum_tg_b
+.ends sum_output
+
+
+.subckt capture_load d clk q load vdd vss
+xoutput0 d clk q vdd vss tspc_dff
+xload0 q load vdd vss inv_load
+.ends capture_load

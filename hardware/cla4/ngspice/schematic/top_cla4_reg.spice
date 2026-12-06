@@ -1,0 +1,25 @@
+.subckt top_cla4_reg in_a0 in_a1 in_a2 in_a3 in_b0 in_b1 in_b2 in_b3 in_c0 clk s0 s1 s2 s3 c4 load0 load1 load2 load3 load4 vdd vss
+Xinput0 in_a0 clk a0 vdd vss tspc_dff
+Xinput1 in_a1 clk a1 vdd vss tspc_dff
+Xinput2 in_a2 clk a2 vdd vss tspc_dff
+Xinput3 in_a3 clk a3 vdd vss tspc_dff
+Xinput4 in_b0 clk b0 vdd vss tspc_dff
+Xinput5 in_b1 clk b1 vdd vss tspc_dff
+Xinput6 in_b2 clk b2 vdd vss tspc_dff
+Xinput7 in_b3 clk b3 vdd vss tspc_dff
+Xinput8 in_c0 clk c0 vdd vss tspc_dff
+
+Xcla a0 a1 a2 a3 b0 b1 b2 b3 c0 comb_s0 comb_s1 comb_s2 comb_s3 comb_c4 vdd vss cla_dual_fast_b
+
+Xoutput0 comb_s0 clk s0 vdd vss tspc_dff
+Xoutput1 comb_s1 clk s1 vdd vss tspc_dff
+Xoutput2 comb_s2 clk s2 vdd vss tspc_dff
+Xoutput3 comb_s3 clk s3 vdd vss tspc_dff
+Xoutput4 comb_c4 clk c4 vdd vss tspc_dff
+
+Xload0 s0 load0 vdd vss inv_load
+Xload1 s1 load1 vdd vss inv_load
+Xload2 s2 load2 vdd vss inv_load
+Xload3 s3 load3 vdd vss inv_load
+Xload4 c4 load4 vdd vss inv_load
+.ends top_cla4_reg

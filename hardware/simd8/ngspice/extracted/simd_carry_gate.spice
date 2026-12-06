@@ -1,0 +1,49 @@
+.subckt simd_carry_gate cout0 simd_mode cout_gated vdd vss
+
+M1000 vdd cout0 nand_out vdd pfet w=2.16u l=0.18u
++  ad=0.972p pd=3.06u as=1.296p ps=6.12u
+M1001 nand_out simd_mode_b vdd vdd pfet w=2.16u l=0.18u
++  ad=1.296p pd=6.12u as=0.972p ps=3.06u
+M1002 a_45_24# cout0 nand_out vss nfet w=2.16u l=0.18u
++  ad=0.972p pd=3.06u as=1.296p ps=6.12u
+M1003 vss simd_mode_b a_45_24# vss nfet w=2.16u l=0.18u
++  ad=1.296p pd=6.12u as=0.972p ps=3.06u
+M1004 vdd simd_mode simd_mode_b vdd pfet w=1.44u l=0.18u
++  ad=0.972p pd=4.68u as=0.972p ps=4.68u
+M1005 simd_mode_b simd_mode vss vss nfet w=0.72u l=0.18u
++  ad=0.648p pd=3.24u as=0.648p ps=3.24u
+M1006 vdd nand_out cout_gated vdd pfet w=4.68u l=0.18u
++  ad=2.43p pd=11.16u as=2.43p ps=11.16u
+M1007 cout_gated nand_out vss vss nfet w=2.7u l=0.18u
++  ad=1.539p pd=7.2u as=1.539p ps=7.2u
+
+
+C0 cout0 simd_mode_b 0.10967f
+C1 vss a_45_24# 0.01846f
+C2 nand_out vdd 0.22337f
+C3 vss simd_mode_b 0.16344f
+C4 vss simd_mode 0.06705f
+C5 nand_out cout0 0.03381f
+C6 cout0 vdd 0.10847f
+C7 nand_out cout_gated 0.11763f
+C8 cout_gated vdd 0.12327f
+C9 nand_out vss 0.08329f
+C10 cout_gated cout0 0.16982f
+C11 simd_mode_b a_45_24# 0
+C12 vss cout0 0.05783f
+C13 cout_gated vss 0.05659f
+C14 simd_mode simd_mode_b 0.02781f
+C15 nand_out a_45_24# 0
+C16 cout0 a_45_24# 0
+C17 nand_out simd_mode_b 0.06983f
+C18 simd_mode_b vdd 0.29951f
+C19 simd_mode vdd 0.07826f
+C20 cout_gated 0 1.55164f
+C21 simd_mode 0 2.23417f
+C22 cout0 0 2.61608f
+C23 vss 0 0.66652f
+C24 vdd 0 9.98378f
+C25 simd_mode_b 0 0.69657f
+C26 nand_out 0 1.4855f
+
+.ends simd_carry_gate

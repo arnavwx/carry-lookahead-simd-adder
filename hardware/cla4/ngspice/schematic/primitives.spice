@@ -1,0 +1,89 @@
+.subckt inv a y vdd vss
+Mp y a vdd vdd CMOSP W=0.72u L=0.18u
+Mn y a vss vss CMOSN W=0.36u L=0.18u
+.ends inv
+
+
+.subckt inv_load a y vdd vss
+Mp y a vdd vdd CMOSP W=1.80u L=0.18u
+Mn y a vss vss CMOSN W=0.90u L=0.18u
+.ends inv_load
+
+
+.subckt nand2 a b y vdd vss
+Mp1 y a vdd vdd CMOSP W=0.72u L=0.18u
+Mp2 y b vdd vdd CMOSP W=0.72u L=0.18u
+Mn2 nn a vss vss CMOSN W=0.36u L=0.18u
+Mn1 y b nn vss CMOSN W=0.36u L=0.18u
+.ends nand2
+
+
+.subckt nor2 a b y vdd vss
+Mp1 pp a vdd vdd CMOSP W=0.72u L=0.18u
+Mp2 y b pp vdd CMOSP W=0.72u L=0.18u
+Mn1 y a vss vss CMOSN W=0.36u L=0.18u
+Mn2 y b vss vss CMOSN W=0.36u L=0.18u
+.ends nor2
+
+
+.subckt aoi21 a b c y vdd vss
+Mp1 pp a vdd vdd CMOSP W=0.72u L=0.18u
+Mp2 pp b vdd vdd CMOSP W=0.72u L=0.18u
+Mp3 y c pp vdd CMOSP W=0.72u L=0.18u
+Mn1 y a nn vss CMOSN W=0.36u L=0.18u
+Mn2 nn b vss vss CMOSN W=0.36u L=0.18u
+Mn3 y c vss vss CMOSN W=0.36u L=0.18u
+.ends aoi21
+
+
+.subckt oai21 a b c y vdd vss
+Mp1 pp a y vdd CMOSP W=0.72u L=0.18u
+Mp2 pp b vdd vdd CMOSP W=0.72u L=0.18u
+Mp3 y c vdd vdd CMOSP W=0.72u L=0.18u
+Mn1 y a nn vss CMOSN W=0.36u L=0.18u
+Mn2 y b nn vss CMOSN W=0.36u L=0.18u
+Mn3 nn c vss vss CMOSN W=0.36u L=0.18u
+.ends oai21
+
+
+.subckt tg_xnor a ab b bb xb vdd vss
+Mt0p xb ab b vdd CMOSP W=0.72u L=0.18u
+Mt1p xb a bb vdd CMOSP W=0.72u L=0.18u
+Mt1n xb ab bb vss CMOSN W=0.36u L=0.18u
+Mt0n xb a b vss CMOSN W=0.36u L=0.18u
+.ends tg_xnor
+
+
+.subckt xor_leaf_unbuffered a ab b bb x xb vdd vss
+Xtg a ab b bb xb vdd vss tg_xnor
+Xx xb x vdd vss inv
+.ends xor_leaf_unbuffered
+
+
+.subckt xor_leaf a ab b bb x xb vdd vss
+Xtg a ab b bb xb_raw vdd vss tg_xnor
+Xx xb_raw x vdd vss inv
+Xxb x xb vdd vss inv
+.ends xor_leaf
+
+
+.subckt sum_tg_b x xb c cb y vdd vss
+Xtg c cb x xb raw vdd vss tg_xnor
+Xdrive raw y vdd vss inv
+.ends sum_tg_b
+
+
+.subckt tspc_dff d clk q vdd vss
+Mpclk px clk vdd vdd CMOSP W=0.72u L=0.18u
+Mpd x d px vdd CMOSP W=0.72u L=0.18u
+Mnd x d vss vss CMOSN W=0.36u L=0.18u
+Mpre y clk vdd vdd CMOSP W=0.72u L=0.18u
+Mnx y x ny vss CMOSN W=0.72u L=0.18u
+Mneval ny clk vss vss CMOSN W=0.72u L=0.18u
+Mkeepy y z vdd vdd CMOSP W=0.72u L=0.18u
+Mpy z y vdd vdd CMOSP W=0.72u L=0.18u
+Mny z y nz vss CMOSN W=0.36u L=0.18u
+Mnclk nz clk vss vss CMOSN W=0.36u L=0.18u
+Mbuf_p q z vdd vdd CMOSP W=0.72u L=0.18u
+Mbuf_n q z vss vss CMOSN W=0.36u L=0.18u
+.ends tspc_dff

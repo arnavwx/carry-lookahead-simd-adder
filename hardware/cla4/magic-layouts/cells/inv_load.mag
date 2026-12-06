@@ -1,0 +1,122 @@
+magic
+tech scmos
+timestamp 1796208275
+<< checkpaint >>
+rect -67 -67 105 175
+<< nwell >>
+rect 0 52 38 108
+<< pwell >>
+rect 0 0 38 40
+<< ntransistor >>
+rect 18 20 20 30
+<< ptransistor >>
+rect 18 58 20 78
+<< ndiffusion >>
+rect 6 27 18 30
+rect 6 23 7 27
+rect 11 23 18 27
+rect 6 20 18 23
+rect 20 27 32 30
+rect 20 23 27 27
+rect 31 23 32 27
+rect 20 20 32 23
+<< pdiffusion >>
+rect 6 70 18 78
+rect 6 66 7 70
+rect 11 66 18 70
+rect 6 58 18 66
+rect 20 70 32 78
+rect 20 66 27 70
+rect 31 66 32 70
+rect 20 58 32 66
+<< ndcontact >>
+rect 7 23 11 27
+rect 27 23 31 27
+<< pdcontact >>
+rect 7 66 11 70
+rect 27 66 31 70
+<< psubstratepdiff >>
+rect 4 11 10 12
+rect 4 7 5 11
+rect 9 7 10 11
+rect 4 6 10 7
+<< nsubstratendiff >>
+rect 4 101 10 102
+rect 4 97 5 101
+rect 9 97 10 101
+rect 4 96 10 97
+<< psubstratepcontact >>
+rect 5 7 9 11
+<< nsubstratencontact >>
+rect 5 97 9 101
+<< polysilicon >>
+rect 18 78 20 81
+rect 18 44 20 58
+rect 16 43 22 44
+rect 16 39 17 43
+rect 21 39 22 43
+rect 16 38 22 39
+rect 18 30 20 38
+rect 18 17 20 20
+<< polycontact >>
+rect 17 39 21 43
+<< metal1 >>
+rect 0 101 38 102
+rect 0 97 5 101
+rect 9 97 38 101
+rect 0 96 38 97
+rect 7 71 11 96
+rect 6 70 12 71
+rect 6 66 7 70
+rect 11 66 12 70
+rect 6 65 12 66
+rect 26 70 32 71
+rect 26 66 27 70
+rect 31 66 32 70
+rect 26 62 33 66
+rect 26 57 27 62
+rect 32 57 33 62
+rect 26 56 33 57
+rect 16 51 23 52
+rect 16 46 17 51
+rect 22 46 23 51
+rect 16 43 23 46
+rect 16 39 17 43
+rect 21 39 23 43
+rect 16 38 23 39
+rect 27 28 31 56
+rect 6 27 12 28
+rect 6 23 7 27
+rect 11 23 12 27
+rect 6 22 12 23
+rect 26 27 32 28
+rect 26 23 27 27
+rect 31 23 32 27
+rect 26 22 32 23
+rect 7 12 11 22
+rect 0 11 38 12
+rect 0 7 5 11
+rect 9 7 38 11
+rect 0 6 38 7
+<< m2contact >>
+rect 27 57 32 62
+rect 17 46 22 51
+<< metal2 >>
+rect 26 62 33 63
+rect 26 57 27 62
+rect 32 57 33 62
+rect 26 56 33 57
+rect 16 51 23 52
+rect 16 46 17 51
+rect 22 46 23 51
+rect 16 45 23 46
+<< labels >>
+rlabel metal1 17 39 21 43 1 a
+port 1 n
+rlabel metal1 27 40 31 44 1 y
+port 2 n
+rlabel metal1 2 97 6 101 3 vdd
+port 3 e
+rlabel metal1 2 7 6 11 3 vss
+port 4 e
+<< end >>

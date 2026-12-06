@@ -1,0 +1,97 @@
+.subckt carry_out p_hi p_lo g_hi g_lo cb_in cout vdd vss
+
+M1000 vss g_lo Xgb30/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.2916p ps=1.98u
+M1001 vdd p_hi Xgb30/a_6_64# vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1002 gb30 g_hi vss vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.3402p ps=2.16u
+M1003 Xgb30/a_6_64# g_lo vdd vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.5832p ps=2.34u
+M1004 Xgb30/a_20_22# p_hi gb30 vss nfet w=0.36u l=0.18u
++  ad=0.2916p pd=1.98u as=0.486p ps=3.24u
+M1005 gb30 g_hi Xgb30/a_6_64# vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+M1006 pb30 p_lo Xpb30/a_20_22# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.2916p ps=1.98u
+M1007 pb30 p_hi vdd vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1008 vdd p_lo pb30 vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+M1009 Xpb30/a_20_22# p_hi vss vss nfet w=0.36u l=0.18u
++  ad=0.2916p pd=1.98u as=0.486p ps=3.24u
+M1010 Xc4/a_6_21# cb_in cout vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.3402p ps=2.16u
+M1011 Xc4/a_20_64# pb30 cout vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.7776p ps=3.6u
+M1012 vss gb30 Xc4/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0.486p pd=3.24u as=0.3402p ps=2.16u
+M1013 vdd cb_in Xc4/a_20_64# vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=2.34u as=0.5832p ps=2.34u
+M1014 cout pb30 Xc4/a_6_21# vss nfet w=0.36u l=0.18u
++  ad=0.3402p pd=2.16u as=0.486p ps=3.24u
+M1015 cout gb30 vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=3.6u as=0.5832p ps=2.34u
+
+
+C0 p_lo Xpb30/a_20_22# 0.00126f
+C1 p_hi Xgb30/a_20_22# 0.00187f
+C2 g_hi Xgb30/a_6_64# 0.00108f
+C3 p_hi vss 0.19578f
+C4 cb_in gb30 0.05301f
+C5 cout vdd 0.20103f
+C6 p_lo pb30 0.11921f
+C7 Xc4/a_20_64# cout 0
+C8 Xc4/a_6_21# cout 0.0312f
+C9 cb_in g_hi 0.01154f
+C10 g_lo Xgb30/a_20_22# 0.00126f
+C11 g_hi gb30 0.1375f
+C12 vdd p_hi 0.06447f
+C13 p_lo cb_in 0.01154f
+C14 g_lo vss 0.10696f
+C15 vdd vss 0.48831f
+C16 pb30 cout 0.11856f
+C17 Xpb30/a_20_22# p_hi 0.00187f
+C18 Xc4/a_6_21# vss 0.35405f
+C19 p_hi Xgb30/a_6_64# 0.03788f
+C20 cout cb_in 0.10186f
+C21 cout gb30 0.03834f
+C22 pb30 p_hi 0.00108f
+C23 g_lo vdd 0.03213f
+C24 pb30 vss 0.10239f
+C25 cb_in p_hi 0.07353f
+C26 p_hi gb30 0.05912f
+C27 cb_in vss 0.10121f
+C28 Xgb30/a_20_22# gb30 0
+C29 g_lo Xgb30/a_6_64# 0.03788f
+C30 vss gb30 0.22819f
+C31 vdd Xgb30/a_6_64# 0.09177f
+C32 pb30 vdd 0.20471f
+C33 vss g_hi 0.10538f
+C34 p_lo p_hi 0.14618f
+C35 g_lo cb_in 0.07296f
+C36 pb30 Xc4/a_6_21# 0.01282f
+C37 cb_in vdd 0.03213f
+C38 g_lo gb30 0.05572f
+C39 p_lo vss 0.10538f
+C40 vdd gb30 0.11133f
+C41 Xc4/a_6_21# cb_in 0.01378f
+C42 Xc4/a_6_21# gb30 0.00366f
+C43 g_lo g_hi 0.12186f
+C44 vdd g_hi 0.03158f
+C45 cout vss 0.01606f
+C46 p_lo vdd 0.03209f
+C47 cout 0 1.80659f
+C48 gb30 0 2.45697f
+C49 cb_in 0 4.70548f
+C50 pb30 0 2.08132f
+C51 vss 0 4.25972f
+C52 vdd 0 16.45142f
+C53 Xc4/a_6_21# 0 0.08153f
+C54 p_lo 0 1.40484f
+C55 p_hi 0 2.38426f
+C56 g_hi 0 1.29452f
+C57 g_lo 0 1.37775f
+C58 Xgb30/a_6_64# 0 0.11682f
+
+.ends carry_out

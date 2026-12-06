@@ -1,0 +1,26 @@
+SIMD8: carry gate prelayout
+.include "../../../models/TSMC_180nm.txt"
+.include "../schematic/simd_cells.spice"
+
+Vdd vdd 0 1.8
+Vss vss 0 0
+
+Vcout0 cout0 0 PWL(
++ 0p 0.0 12000p 0.0 12050p 1.8 )
+Vsimd_mode simd_mode 0 PWL(
++ 0p 0.0 6000p 0.0 6050p 1.8 12000p 1.8 12050p 0.0 18000p 0.0 18050p 1.8 )
+
+Xdut cout0 simd_mode cout_gated vdd vss simd_carry_gate
+
+
+.tran 35p 24000p 0 35p
+
+.save v(cout0) v(simd_mode) v(cout_gated)
+
+.control
+run
+set curplottitle="SIMD8: carry gate prelayout"
+plot v(cout0) v(simd_mode) v(cout_gated)
+.endc
+
+.end

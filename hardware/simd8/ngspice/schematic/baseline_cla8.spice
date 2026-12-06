@@ -1,0 +1,4 @@
+.subckt baseline_cla8 a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 c0 s0 s1 s2 s3 s4 s5 s6 s7 c8 vdd vss
+Xcla0 a0 a1 a2 a3 b0 b1 b2 b3 c0 s0 s1 s2 s3 c4_mid vdd vss cla_dual_fast_b
+Xcla1 a4 a5 a6 a7 b4 b5 b6 b7 c4_mid s4 s5 s6 s7 c8 vdd vss cla_dual_fast_b
+.ends baseline_cla8
